@@ -1,12 +1,22 @@
 package coredevices.ring.ui.theme
 
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import coreapp.ring.generated.resources.Res
+import coreapp.ring.generated.resources.gabarito_black
+import coreapp.ring.generated.resources.gabarito_bold
+import coreapp.ring.generated.resources.gabarito_medium
+import org.jetbrains.compose.resources.Font
 import theme.CoreAppColorScheme
 import theme.currentColorScheme
 
@@ -55,29 +65,28 @@ data class IndexColors(
     val onErrorContainer: Color,
 ) {
     companion object {
+        // Jot: Habigram's palette (bg / card / raised / text / sub), one coral accent.
         val Light = IndexColors(
             isDark = false,
-            surface = Color(0xFFFDF8F6),
-            surfaceDim = Color(0xFFEEE9E6),
+            surface = Color(0xFFF3F3F0),
+            surfaceDim = Color(0xFFE9E9E5),
             surfaceContainerLowest = Color(0xFFFFFFFF),
-            surfaceContainerLow = Color(0xFFF8F3F0),
-            surfaceContainer = Color(0xFFF2EDEA),
-            surfaceContainerHigh = Color(0xFFECE7E4),
-            surfaceContainerHighest = Color(0xFFE6E1DE),
+            surfaceContainerLow = Color(0xFFFFFFFF),
+            surfaceContainer = Color(0xFFFFFFFF),
+            surfaceContainerHigh = Color(0xFFE9E9E5),
+            surfaceContainerHighest = Color(0xFFE2E2DD),
             sheetSurface = Color(0xFFFFFFFF),
-            onSurface = Color(0xFF1C1B1A),
-            // Prototype "meta" (#7A756F) — section headers + subtle text.
-            onSurfaceVariant = Color(0xFF7A756F),
-            outline = Color(0xFF89847F),
-            // Prototype divider (#ECE7E4) — list-row separators, card borders.
-            outlineVariant = Color(0xFFECE7E4),
+            onSurface = Color(0xFF141418),
+            onSurfaceVariant = Color(0xFF6E6E78),
+            outline = Color(0xFFA6A6AF),
+            outlineVariant = Color(0x120A0A0C),
             scrim = Color(0x73000000),
-            primary = Color(0xFFFA4A36),
+            primary = Color(0xFFF2623E),
             onPrimary = Color(0xFFFFFFFF),
-            primaryContainer = Color(0xFFFFDAD4),
-            onPrimaryContainer = Color(0xFF410001),
-            redSurface = Color(0xFFFFF1EE),
-            chipOutline = Color(0xFFFFDAD4),
+            primaryContainer = Color(0xFFFFE3DA),
+            onPrimaryContainer = Color(0xFF4A1405),
+            redSurface = Color(0xFFFFF0EA),
+            chipOutline = Color(0xFFFFD3C4),
             error = Color(0xFFB3261E),
             errorContainer = Color(0xFFF9DEDC),
             onErrorContainer = Color(0xFF410E0B),
@@ -85,46 +94,31 @@ data class IndexColors(
 
         val Dark = IndexColors(
             isDark = true,
-            surface = Color(0xFF1F1D1C),
-            surfaceDim = Color(0xFF1A1917),
-            surfaceContainerLowest = Color(0xFF161413),
-            surfaceContainerLow = Color(0xFF252321),
-            surfaceContainer = Color(0xFF2A2826),
-            surfaceContainerHigh = Color(0xFF33302D),
-            surfaceContainerHighest = Color(0xFF3B3835),
-            sheetSurface = Color(0xFF322F2C),
-            onSurface = Color(0xFFF2EDEA),
-            // Prototype "meta" (#8A8480) in dark mode.
-            onSurfaceVariant = Color(0xFF8A8480),
-            outline = Color(0xFF6B6765),
-            // Prototype divider (#33302D) in dark mode.
-            outlineVariant = Color(0xFF33302D),
+            surface = Color(0xFF0A0A0C),
+            surfaceDim = Color(0xFF0A0A0C),
+            surfaceContainerLowest = Color(0xFF0A0A0C),
+            surfaceContainerLow = Color(0xFF141418),
+            surfaceContainer = Color(0xFF141418),
+            surfaceContainerHigh = Color(0xFF1E1E24),
+            surfaceContainerHighest = Color(0xFF2C2C34),
+            sheetSurface = Color(0xFF1E1E24),
+            onSurface = Color(0xFFF5F5F7),
+            onSurfaceVariant = Color(0xFF9A9AA6),
+            outline = Color(0xFF585864),
+            outlineVariant = Color(0x0FFFFFFF),
             scrim = Color(0x99000000),
-            primary = Color(0xFFFA4A36),
-            onPrimary = Color(0xFFFFFFFF),
-            // Prototype `#3a1812` for the dark-mode count chip background.
-            primaryContainer = Color(0xFF3A1812),
-            onPrimaryContainer = Color(0xFFFFDAD4),
-            // Prototype `#2A1512` for chip / source-card surface in dark.
-            redSurface = Color(0xFF2A1512),
-            chipOutline = Color(0xFFFFDAD4),
+            primary = Color(0xFFFF7A59),
+            onPrimary = Color(0xFF0B0B0E),
+            primaryContainer = Color(0xFF3A1A10),
+            onPrimaryContainer = Color(0xFFFFD3C4),
+            redSurface = Color(0xFF24140F),
+            chipOutline = Color(0xFF4A2418),
             error = Color(0xFFF2B8B5),
             errorContainer = Color(0xFF8C1D18),
             onErrorContainer = Color(0xFFF9DEDC),
         )
 
-        // Container values mirror blackScheme in util's Theme.kt.
-        val Black = Dark.copy(
-            surface = Color(0xFF000000),
-            surfaceDim = Color(0xFF000000),
-            surfaceContainerLowest = Color(0xFF000000),
-            surfaceContainerLow = Color(0xFF0D0D0D),
-            surfaceContainer = Color(0xFF141414),
-            surfaceContainerHigh = Color(0xFF1F1F1F),
-            surfaceContainerHighest = Color(0xFF2B2930),
-            sheetSurface = Color(0xFF1C1C1C),
-            outlineVariant = Color(0xFF1F1F1F),
-        )
+        val Black = Dark
     }
 }
 
@@ -152,11 +146,38 @@ fun IndexThemeHost(content: @Composable () -> Unit) {
         CoreAppColorScheme.Grey -> IndexColors.Dark
         CoreAppColorScheme.Black -> IndexColors.Black
     }
-    CompositionLocalProvider(
-        LocalIndexColors provides colors,
-        content = content,
+    val gabarito = FontFamily(
+        Font(Res.font.gabarito_medium, FontWeight.Normal),
+        Font(Res.font.gabarito_medium, FontWeight.Medium),
+        Font(Res.font.gabarito_bold, FontWeight.SemiBold),
+        Font(Res.font.gabarito_bold, FontWeight.Bold),
+        Font(Res.font.gabarito_black, FontWeight.ExtraBold),
+        Font(Res.font.gabarito_black, FontWeight.Black),
     )
+    val base = MaterialTheme.typography
+    val typography = remember(base, gabarito) { base.withFontFamily(gabarito) }
+    CompositionLocalProvider(LocalIndexColors provides colors) {
+        MaterialTheme(colorScheme = MaterialTheme.colorScheme, typography = typography, content = content)
+    }
 }
+
+private fun Typography.withFontFamily(family: FontFamily) = Typography(
+    displayLarge = displayLarge.copy(fontFamily = family),
+    displayMedium = displayMedium.copy(fontFamily = family),
+    displaySmall = displaySmall.copy(fontFamily = family),
+    headlineLarge = headlineLarge.copy(fontFamily = family),
+    headlineMedium = headlineMedium.copy(fontFamily = family),
+    headlineSmall = headlineSmall.copy(fontFamily = family),
+    titleLarge = titleLarge.copy(fontFamily = family),
+    titleMedium = titleMedium.copy(fontFamily = family),
+    titleSmall = titleSmall.copy(fontFamily = family),
+    bodyLarge = bodyLarge.copy(fontFamily = family),
+    bodyMedium = bodyMedium.copy(fontFamily = family),
+    bodySmall = bodySmall.copy(fontFamily = family),
+    labelLarge = labelLarge.copy(fontFamily = family),
+    labelMedium = labelMedium.copy(fontFamily = family),
+    labelSmall = labelSmall.copy(fontFamily = family),
+)
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

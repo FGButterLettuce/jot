@@ -38,16 +38,33 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.russhwolf.settings.Settings
+import coreapp.ring.generated.resources.Res
+import coreapp.ring.generated.resources.jot_welcome_action_body
+import coreapp.ring.generated.resources.jot_welcome_action_dialog_title
+import coreapp.ring.generated.resources.jot_welcome_action_steps
+import coreapp.ring.generated.resources.jot_welcome_action_title
+import coreapp.ring.generated.resources.jot_welcome_body
+import coreapp.ring.generated.resources.jot_welcome_claude_body
+import coreapp.ring.generated.resources.jot_welcome_claude_title
+import coreapp.ring.generated.resources.jot_welcome_later
+import coreapp.ring.generated.resources.jot_welcome_ring_body
+import coreapp.ring.generated.resources.jot_welcome_ring_title
+import coreapp.ring.generated.resources.jot_welcome_set_up
+import coreapp.ring.generated.resources.jot_welcome_title
+import coreapp.util.generated.resources.done
 import coredevices.ring.api.ClaudeCredentials
+import coredevices.ring.sr116.Sr116RingService
 import coredevices.ring.ui.navigation.RingRoutes
 import coredevices.ring.ui.theme.IndexTheme
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import coreapp.util.generated.resources.Res as UtilRes
 
 private const val ACTION_BUTTON_SETUP_DONE = "jot.actionButtonSetupDone"
 
 /**
- * Shown on the home feed until there is something in it: what Jot does, plus the two setup
- * steps (Claude key, Action Button) that have to be done before the first capture works.
+ * Shown on the home screen until there is something in it: what Jot does, plus the setup
+ * steps (Claude key, ring, Action Button).
  */
 @Composable
 internal fun JotWelcome(coreNav: CoreNav, modifier: Modifier = Modifier) {
@@ -55,6 +72,7 @@ internal fun JotWelcome(coreNav: CoreNav, modifier: Modifier = Modifier) {
     val credentials = koinInject<ClaudeCredentials>()
     val settings = koinInject<Settings>()
     val apiKey by credentials.apiKey.collectAsState()
+    val savedRing by koinInject<Sr116RingService>().savedRing.collectAsState()
     var actionButtonDone by remember { mutableStateOf(settings.getBoolean(ACTION_BUTTON_SETUP_DONE, false)) }
     var showActionButtonHelp by remember { mutableStateOf(false) }
 
@@ -62,43 +80,35 @@ internal fun JotWelcome(coreNav: CoreNav, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height(56.dp))
+        Spacer(Modifier.height(48.dp))
         Box(
-            modifier = Modifier
-                .size(96.dp)
-                .clip(CircleShape)
-                .background(colors.primary.copy(alpha = 0.14f)),
+            modifier = Modifier.size(84.dp).clip(CircleShape).background(colors.onSurface),
             contentAlignment = Alignment.Center,
         ) {
-            Box(
-                modifier = Modifier.size(64.dp).clip(CircleShape).background(colors.primary),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Default.Mic, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(30.dp))
-            }
+            Icon(Icons.Default.Mic, contentDescription = null, tint = colors.surface, modifier = Modifier.size(36.dp))
         }
         Spacer(Modifier.height(28.dp))
         Text(
-            "What's on your mind?",
+            stringResource(Res.string.jot_welcome_title),
             color = colors.onSurface,
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.5).sp,
+            fontSize = 30.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = (-0.8).sp,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            "Press the Action Button or hold the mic, then just say it. Jot files it as a note, a reminder, a timer or an answer.",
+            stringResource(Res.string.jot_welcome_body),
             color = colors.onSurfaceVariant,
             fontSize = 15.sp,
             lineHeight = 22.sp,
             textAlign = TextAlign.Center,
         )
 
-        if (apiKey == null || !actionButtonDone) {
+        if (apiKey == null || savedRing == null || !actionButtonDone) {
             Spacer(Modifier.height(36.dp))
             Text(
-                "SET UP",
+                stringResource(Res.string.jot_welcome_set_up).uppercase(),
                 color = colors.onSurfaceVariant,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -108,21 +118,29 @@ internal fun JotWelcome(coreNav: CoreNav, modifier: Modifier = Modifier) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(colors.surfaceContainer),
             ) {
                 SetupRow(
                     step = 1,
-                    title = "Add your Claude API key",
-                    subtitle = "Claude turns what you say into notes and reminders.",
+                    title = stringResource(Res.string.jot_welcome_claude_title),
+                    subtitle = stringResource(Res.string.jot_welcome_claude_body),
                     done = apiKey != null,
                     onClick = { coreNav.navigateTo(RingRoutes.Settings) },
                 )
                 Box(Modifier.fillMaxWidth().padding(start = 64.dp).height(1.dp).background(colors.outlineVariant.copy(alpha = 0.5f)))
                 SetupRow(
                     step = 2,
-                    title = "Put Jot on the Action Button",
-                    subtitle = "One press to start capturing, from anywhere.",
+                    title = stringResource(Res.string.jot_welcome_ring_title),
+                    subtitle = stringResource(Res.string.jot_welcome_ring_body),
+                    done = savedRing != null,
+                    onClick = { coreNav.navigateTo(RingRoutes.Settings) },
+                )
+                Box(Modifier.fillMaxWidth().padding(start = 64.dp).height(1.dp).background(colors.outlineVariant.copy(alpha = 0.5f)))
+                SetupRow(
+                    step = 3,
+                    title = stringResource(Res.string.jot_welcome_action_title),
+                    subtitle = stringResource(Res.string.jot_welcome_action_body),
                     done = actionButtonDone,
                     onClick = { showActionButtonHelp = true },
                 )
@@ -134,25 +152,17 @@ internal fun JotWelcome(coreNav: CoreNav, modifier: Modifier = Modifier) {
     if (showActionButtonHelp) {
         AlertDialog(
             onDismissRequest = { showActionButtonHelp = false },
-            title = { Text("Action Button") },
-            text = {
-                Text(
-                    "1. Open the Settings app → Action Button.\n" +
-                        "2. Swipe to Shortcut, tap Choose a Shortcut.\n" +
-                        "3. Under Jot, pick Capture Thought.\n\n" +
-                        "If Jot isn't listed yet, open Jot once more and wait a minute. You can also make a " +
-                        "shortcut that opens the link jot://capture.",
-                )
-            },
+            title = { Text(stringResource(Res.string.jot_welcome_action_dialog_title)) },
+            text = { Text(stringResource(Res.string.jot_welcome_action_steps)) },
             confirmButton = {
                 TextButton(onClick = {
                     settings.putBoolean(ACTION_BUTTON_SETUP_DONE, true)
                     actionButtonDone = true
                     showActionButtonHelp = false
-                }) { Text("Done") }
+                }) { Text(stringResource(UtilRes.string.done)) }
             },
             dismissButton = {
-                TextButton(onClick = { showActionButtonHelp = false }) { Text("Later") }
+                TextButton(onClick = { showActionButtonHelp = false }) { Text(stringResource(Res.string.jot_welcome_later)) }
             },
         )
     }
@@ -180,7 +190,7 @@ private fun SetupRow(step: Int, title: String, subtitle: String, done: Boolean, 
             contentAlignment = Alignment.Center,
         ) {
             if (done) {
-                Icon(Icons.Default.Check, contentDescription = "Done", tint = colors.onPrimary, modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Check, contentDescription = stringResource(UtilRes.string.done), tint = colors.onPrimary, modifier = Modifier.size(18.dp))
             } else {
                 Text("$step", color = colors.onSurfaceVariant, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }

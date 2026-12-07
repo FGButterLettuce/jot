@@ -3,9 +3,6 @@ package coredevices.ring.ui.screens
 import CoreNav
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -13,21 +10,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coreapp.util.generated.resources.Res as UtilRes
-import coreapp.util.generated.resources.settings
 import coredevices.pebble.ui.IndexTabBadge
 import coredevices.pebble.ui.TopBarParams
 import coredevices.ring.database.Preferences
 import coredevices.ring.service.recordings.RecordingProcessingQueue
 import coredevices.ring.storage.RecordingStorage
-import coredevices.ring.ui.navigation.RingRoutes
-import coredevices.ring.ui.screens.home.IndexFeedScreen
+import coredevices.ring.ui.screens.home.JotHomeScreen
 import coredevices.ring.ui.theme.IndexThemeHost
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import kotlinx.io.buffered
-import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import rememberOpenDocumentLauncher
 import kotlin.time.Clock
@@ -60,22 +53,15 @@ fun IndexScreen(coreNav: CoreNav, topBarParams: TopBarParams) {
         }
     }
     IndexThemeHost {
-        IndexFeedScreen(
+        JotHomeScreen(
             coreNav = coreNav,
-            scrollToTop = topBarParams.scrollToTop,
-            headerActions = {
+            settingsBadge = settingsBadgeCount > 0,
+            extraActions = {
                 if (isDebugEnabled) {
                     IconButton(
                         onClick = { launchWavImportDialog(listOf("audio/*")) },
                     ) {
                         Icon(Icons.Default.AudioFile, contentDescription = "Debug")
-                    }
-                }
-                IconButton(
-                    onClick = { coreNav.navigateTo(RingRoutes.Settings) },
-                ) {
-                    BadgedBox(badge = { if (settingsBadgeCount > 0) Badge() }) {
-                        Icon(Icons.Default.Settings, contentDescription = stringResource(UtilRes.string.settings))
                     }
                 }
             },

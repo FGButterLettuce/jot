@@ -95,7 +95,10 @@ import coreapp.ring.generated.resources.settings_index_paired_to_index
 import coreapp.ring.generated.resources.settings_index_pending_intent_scan
 import coreapp.ring.generated.resources.settings_index_pending_intent_scan_subtitle
 import coreapp.ring.generated.resources.settings_index_relink_description
-import coreapp.ring.generated.resources.settings_index_ring_button
+import coreapp.ring.generated.resources.jot_ring_title
+import coreapp.ring.generated.resources.jot_settings_claude
+import coreapp.ring.generated.resources.jot_settings_fewer
+import coreapp.ring.generated.resources.jot_settings_more
 import coreapp.ring.generated.resources.settings_index_scan_by_address
 import coreapp.ring.generated.resources.settings_index_scan_by_address_subtitle
 import coreapp.ring.generated.resources.settings_index_speech_recognition
@@ -245,6 +248,7 @@ fun IndexSettings(coreNav: CoreNav) {
     var showSignInDialog by remember { mutableStateOf(false) }
     var showBackupDialog by remember { mutableStateOf(false) }
     var showDiagnosticsDialog by remember { mutableStateOf(false) }
+    var showMore by remember { mutableStateOf(false) }
     val availableNoteProviders by viewModel.availableNoteProviders.collectAsState()
     val availableReminderProviders by viewModel.availableReminderProviders.collectAsState()
     val legacyDestinations by viewModel.legacyDestinations.collectAsState()
@@ -325,23 +329,21 @@ fun IndexSettings(coreNav: CoreNav) {
                 item { RelinkDestinationsCard(legacyDestinations) }
             }
 
-            // Jot: the user's own Claude key powers the agent (no Pebble backend, no ring).
+            // Jot: SR116 ring, then the user's own Claude key, which powers the agent.
             item {
                 SectionHeader(
-                    title = "Claude",
-                    modifier = Modifier.padding(top = 8.dp, bottom = 2.dp, start = 16.dp, end = 16.dp)
+                    title = stringResource(Res.string.jot_ring_title),
+                    modifier = Modifier.padding(top = 8.dp, bottom = 8.dp, start = 16.dp, end = 16.dp)
                 )
             }
-            item { ClaudeKeySection() }
-
-            // --- Button Actions section ---
+            item { Sr116RingSection() }
             item {
                 SectionHeader(
-                    title = stringResource(Res.string.settings_index_ring_button),
+                    title = stringResource(Res.string.jot_settings_claude),
                     modifier = Modifier.padding(top = 18.dp, bottom = 2.dp, start = 16.dp, end = 16.dp)
                 )
             }
-            item { RingButtonSection(coreNav) }
+            item { ClaudeKeySection() }
 
             // --- Actions section ---
             item { IndexAgentActionsSection(coreNav) }
@@ -404,199 +406,207 @@ fun IndexSettings(coreNav: CoreNav) {
                     onShowModelDownload = { coreNav.navigateTo(CommonRoutes.SpeechModelDownloadDialog) },
                 )
             }
-            if (ringPaired && coreConfig.showIndexBatteryLife) {
-                item { BatteryLifeSection(batteryLife) }
-            }
             item {
-                SectionHeader(
-                    modifier = Modifier.padding(top = 22.dp, bottom = 2.dp, start = 16.dp, end = 16.dp),
-                    leadingContent = {
-                        Text(
-                            stringResource(Res.string.settings_index_advanced),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = colors.primary
-                        )
-                    },
-                    trailingContent = {}
+                SettingsRow(
+                    title = stringResource(if (showMore) Res.string.jot_settings_fewer else Res.string.jot_settings_more),
+                    onClick = { showMore = !showMore },
                 )
             }
-            if (platform.isIOS && clockUnavailableReason() == null) {
+            if (showMore) {
+                if (ringPaired && coreConfig.showIndexBatteryLife) {
+                    item { BatteryLifeSection(batteryLife) }
+                }
                 item {
-                    SettingsRow(
-                        title = stringResource(Res.string.settings_index_timers_alarms),
-                        subtitle = stringResource(Res.string.settings_index_timers_alarms_subtitle),
-                        onClick = { coreNav.navigateTo(RingRoutes.TimersAndAlarms) },
-                    )
-                }
-            }
-            item {
-                val uriHandler = LocalUriHandler.current
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_web),
-                    subtitle = stringResource(Res.string.settings_index_web_subtitle),
-                    onClick = { uriHandler.openUrlSafely("https://index.rePebble.com") },
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.OpenInNew,
-                        contentDescription = null,
-                        tint = colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_backup),
-                    subtitle = stringResource(Res.string.settings_index_backup_subtitle),
-                    onClick = { showBackupDialog = true },
-                )
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_notification_shortcut),
-                    subtitle = providers.shortcutDestinationTitle(noteShortcut)
-                        ?: stringResource(Res.string.settings_index_email_me),
-                    onClick = viewModel::showNoteShortcutDialog,
-                )
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_auto_dismiss),
-                    subtitle = stringResource(Res.string.settings_index_auto_dismiss_subtitle),
-                    onClick = viewModel::toggleAutoDismissActionNotifications,
-                ) {
-                    Switch(
-                        checked = autoDismissActionNotifications,
-                        onCheckedChange = { viewModel.toggleAutoDismissActionNotifications() }
-                    )
-                }
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_validate_choices),
-                    subtitle = stringResource(Res.string.settings_index_validate_choices_subtitle),
-                    onClick = viewModel::toggleActionValidation,
-                ) {
-                    Switch(
-                        checked = actionValidationEnabled,
-                        onCheckedChange = { viewModel.toggleActionValidation() }
-                    )
-                }
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_firmware_version),
-                    subtitle = currentRingFirmware ?: stringResource(Res.string.settings_index_firmware_not_seen),
-                )
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_diagnostics),
-                    subtitle = stringResource(Res.string.settings_index_diagnostics_subtitle),
-                    enabled = ringPaired && diagnosticsState != DiagnosticsState.Running,
-                    onClick = {
-                        if (diagnosticsState != DiagnosticsState.Idle) viewModel.resetDiagnostics()
-                        showDiagnosticsDialog = true
-                    },
-                )
-            }
-
-            if (debugDetailsEnabled || platform.isSecondaryProfile || coreConfig.disableRingBluetoothSync) {
-                item {
-                    SettingsRow(
-                        title = stringResource(Res.string.settings_index_disable_bt_sync),
-                        subtitle = stringResource(Res.string.settings_index_disable_bt_sync_subtitle),
-                        onClick = {
-                            coreConfigHolder.update(coreConfig.copy(disableRingBluetoothSync = !coreConfig.disableRingBluetoothSync))
+                    SectionHeader(
+                        modifier = Modifier.padding(top = 22.dp, bottom = 2.dp, start = 16.dp, end = 16.dp),
+                        leadingContent = {
+                            Text(
+                                stringResource(Res.string.settings_index_advanced),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = colors.primary
+                            )
                         },
+                        trailingContent = {}
+                    )
+                }
+                if (platform.isIOS && clockUnavailableReason() == null) {
+                    item {
+                        SettingsRow(
+                            title = stringResource(Res.string.settings_index_timers_alarms),
+                            subtitle = stringResource(Res.string.settings_index_timers_alarms_subtitle),
+                            onClick = { coreNav.navigateTo(RingRoutes.TimersAndAlarms) },
+                        )
+                    }
+                }
+                item {
+                    val uriHandler = LocalUriHandler.current
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_web),
+                        subtitle = stringResource(Res.string.settings_index_web_subtitle),
+                        onClick = { uriHandler.openUrlSafely("https://index.rePebble.com") },
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.OpenInNew,
+                            contentDescription = null,
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+                item {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_backup),
+                        subtitle = stringResource(Res.string.settings_index_backup_subtitle),
+                        onClick = { showBackupDialog = true },
+                    )
+                }
+                item {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_notification_shortcut),
+                        subtitle = providers.shortcutDestinationTitle(noteShortcut)
+                            ?: stringResource(Res.string.settings_index_email_me),
+                        onClick = viewModel::showNoteShortcutDialog,
+                    )
+                }
+                item {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_auto_dismiss),
+                        subtitle = stringResource(Res.string.settings_index_auto_dismiss_subtitle),
+                        onClick = viewModel::toggleAutoDismissActionNotifications,
                     ) {
                         Switch(
-                            checked = coreConfig.disableRingBluetoothSync,
-                            onCheckedChange = { coreConfigHolder.update(coreConfig.copy(disableRingBluetoothSync = it)) }
+                            checked = autoDismissActionNotifications,
+                            onCheckedChange = { viewModel.toggleAutoDismissActionNotifications() }
                         )
                     }
                 }
-            }
+                item {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_validate_choices),
+                        subtitle = stringResource(Res.string.settings_index_validate_choices_subtitle),
+                        onClick = viewModel::toggleActionValidation,
+                    ) {
+                        Switch(
+                            checked = actionValidationEnabled,
+                            onCheckedChange = { viewModel.toggleActionValidation() }
+                        )
+                    }
+                }
+                item {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_firmware_version),
+                        subtitle = currentRingFirmware ?: stringResource(Res.string.settings_index_firmware_not_seen),
+                    )
+                }
+                item {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_diagnostics),
+                        subtitle = stringResource(Res.string.settings_index_diagnostics_subtitle),
+                        enabled = ringPaired && diagnosticsState != DiagnosticsState.Running,
+                        onClick = {
+                            if (diagnosticsState != DiagnosticsState.Idle) viewModel.resetDiagnostics()
+                            showDiagnosticsDialog = true
+                        },
+                    )
+                }
 
-            // --- Debug section ---
-            item {
-                HorizontalDivider(
-                    color = colors.outlineVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                )
-            }
-            fun togglePendingIntentScanEnabled() {
-                viewModel.togglePendingIntentScanEnabled()
-                scope.launch { snackbarHostState.showSnackbar(getString(Res.string.settings_index_force_close)) }
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_pending_intent_scan),
-                    subtitle = if (platform.isAndroid) {
-                        stringResource(Res.string.settings_index_pending_intent_scan_subtitle)
-                    } else {
-                        stringResource(Res.string.settings_index_android_only)
-                    },
-                    enabled = platform.isAndroid,
-                    onClick = ::togglePendingIntentScanEnabled,
-                    trailing = {
-                        Switch(
-                            checked = pendingIntentScanEnabled,
-                            enabled = platform.isAndroid,
-                            onCheckedChange = { togglePendingIntentScanEnabled() }
-                        )
+                if (debugDetailsEnabled || platform.isSecondaryProfile || coreConfig.disableRingBluetoothSync) {
+                    item {
+                        SettingsRow(
+                            title = stringResource(Res.string.settings_index_disable_bt_sync),
+                            subtitle = stringResource(Res.string.settings_index_disable_bt_sync_subtitle),
+                            onClick = {
+                                coreConfigHolder.update(coreConfig.copy(disableRingBluetoothSync = !coreConfig.disableRingBluetoothSync))
+                            },
+                        ) {
+                            Switch(
+                                checked = coreConfig.disableRingBluetoothSync,
+                                onCheckedChange = { coreConfigHolder.update(coreConfig.copy(disableRingBluetoothSync = it)) }
+                            )
+                        }
                     }
-                )
-            }
-            fun toggleScanByPairedAddress() {
-                viewModel.toggleScanByPairedAddress()
-                scope.launch { snackbarHostState.showSnackbar(getString(Res.string.settings_index_force_close)) }
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_scan_by_address),
-                    subtitle = if (platform.isAndroid) {
-                        stringResource(Res.string.settings_index_scan_by_address_subtitle)
-                    } else {
-                        stringResource(Res.string.settings_index_android_only)
-                    },
-                    enabled = platform.isAndroid,
-                    onClick = ::toggleScanByPairedAddress,
-                    trailing = {
-                        Switch(
-                            checked = scanByPairedAddress,
-                            enabled = platform.isAndroid,
-                            onCheckedChange = { toggleScanByPairedAddress() }
-                        )
-                    }
-                )
-            }
-            item {
-                SettingsRow(
-                    title = stringResource(Res.string.settings_index_debug_details),
-                    subtitle = stringResource(Res.string.settings_index_version, viewModel.version),
-                    onClick = viewModel::toggleDebugDetailsEnabled,
-                ) {
-                    Switch(
-                        checked = debugDetailsEnabled,
-                        onCheckedChange = { viewModel.toggleDebugDetailsEnabled() }
+                }
+
+                // --- Debug section ---
+                item {
+                    HorizontalDivider(
+                        color = colors.outlineVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 }
-            }
-            if (debugDetailsEnabled) {
+                fun togglePendingIntentScanEnabled() {
+                    viewModel.togglePendingIntentScanEnabled()
+                    scope.launch { snackbarHostState.showSnackbar(getString(Res.string.settings_index_force_close)) }
+                }
                 item {
                     SettingsRow(
-                        title = "Restart Pre-emptive Transfer",
-                        subtitle = "Available on iOS only".takeIf { platform.isAndroid },
-                        enabled = !platform.isAndroid,
-                        onClick = viewModel::restartPreemptiveTransfer,
+                        title = stringResource(Res.string.settings_index_pending_intent_scan),
+                        subtitle = if (platform.isAndroid) {
+                            stringResource(Res.string.settings_index_pending_intent_scan_subtitle)
+                        } else {
+                            stringResource(Res.string.settings_index_android_only)
+                        },
+                        enabled = platform.isAndroid,
+                        onClick = ::togglePendingIntentScanEnabled,
+                        trailing = {
+                            Switch(
+                                checked = pendingIntentScanEnabled,
+                                enabled = platform.isAndroid,
+                                onCheckedChange = { togglePendingIntentScanEnabled() }
+                            )
+                        }
+                    )
+                }
+                fun toggleScanByPairedAddress() {
+                    viewModel.toggleScanByPairedAddress()
+                    scope.launch { snackbarHostState.showSnackbar(getString(Res.string.settings_index_force_close)) }
+                }
+                item {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_index_scan_by_address),
+                        subtitle = if (platform.isAndroid) {
+                            stringResource(Res.string.settings_index_scan_by_address_subtitle)
+                        } else {
+                            stringResource(Res.string.settings_index_android_only)
+                        },
+                        enabled = platform.isAndroid,
+                        onClick = ::toggleScanByPairedAddress,
+                        trailing = {
+                            Switch(
+                                checked = scanByPairedAddress,
+                                enabled = platform.isAndroid,
+                                onCheckedChange = { toggleScanByPairedAddress() }
+                            )
+                        }
                     )
                 }
                 item {
                     SettingsRow(
-                        title = "Ring Sync Inspector",
-                        onClick = { coreNav.navigateTo(RingRoutes.RingSyncInspector) },
-                    )
+                        title = stringResource(Res.string.settings_index_debug_details),
+                        subtitle = stringResource(Res.string.settings_index_version, viewModel.version),
+                        onClick = viewModel::toggleDebugDetailsEnabled,
+                    ) {
+                        Switch(
+                            checked = debugDetailsEnabled,
+                            onCheckedChange = { viewModel.toggleDebugDetailsEnabled() }
+                        )
+                    }
+                }
+                if (debugDetailsEnabled) {
+                    item {
+                        SettingsRow(
+                            title = "Restart Pre-emptive Transfer",
+                            subtitle = "Available on iOS only".takeIf { platform.isAndroid },
+                            enabled = !platform.isAndroid,
+                            onClick = viewModel::restartPreemptiveTransfer,
+                        )
+                    }
+                    item {
+                        SettingsRow(
+                            title = "Ring Sync Inspector",
+                            onClick = { coreNav.navigateTo(RingRoutes.RingSyncInspector) },
+                        )
+                    }
                 }
             }
             item {
