@@ -31,6 +31,7 @@ import coredevices.util.PermissionRequester
 import coredevices.util.Platform
 import coredevices.util.WatchNotifier
 import coredevices.util.isAndroid
+import coredevices.ring.sr116.Sr116RingService
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.auth.FirebaseUser
 import dev.gitlive.firebase.auth.auth
@@ -81,9 +82,11 @@ class ExperimentalDevices(
     private val libPebble: LibPebble,
     private val indexWebhookDeliveryQueue: IndexWebhookDeliveryQueue,
     private val indexServletPlugins: IndexServletPlugins,
+    private val sr116RingService: Sr116RingService,
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     fun appInit() {
+        sr116RingService.start()
         ringDelegate.appInit()
         indexServletPlugins.start(scope)
         indexWebhookDeliveryQueue.resumePendingTasks()

@@ -154,7 +154,7 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>This app needs bluetooth access to connect to your Pebble Watch.</string>
+	<string>Jot connects to your ring to pick up the voice memos you record on it.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>$(PRODUCT_NAME) needs access to your calendar to display events on the timeline on your Pebble watch, and respond to invites from your watch.</string>
 	<key>NSCalendarsUsageDescription</key>

@@ -92,6 +92,8 @@ import coredevices.libindex.database.PrefsCollectionIndexStorage
 import coredevices.ring.agent.AgentNenya
 import coredevices.ring.api.NenyaModel
 import coredevices.ring.service.RecordingBackgroundScope
+import coredevices.ring.sr116.Sr116Preferences
+import coredevices.ring.sr116.Sr116RingService
 import coredevices.ring.service.RingPairing
 import coredevices.ring.service.RingSync
 import coredevices.ring.service.recordings.RecordingPreprocessor
@@ -332,8 +334,11 @@ val experimentalModule = module {
             libPebble = get(),
             indexWebhookDeliveryQueue = get(),
             indexServletPlugins = get(),
+            sr116RingService = get(),
         )
     }
+    singleOf(::Sr116Preferences)
+    singleOf(::Sr116RingService)
     single { TargetCalendarSeeder(get(), get<LibPebble>(), get()) }
     singleOf(::PrefsCollectionIndexStorage) bind CollectionIndexStorage::class
     factory { HackyPermissionRequesterProvider { get<PermissionRequester>() } }

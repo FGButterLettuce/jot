@@ -221,6 +221,7 @@ kotlin {
                 implementation(project(":cactus"))
                 implementation(project(":libindex"))
                 implementation(project(":libpebble3"))
+                implementation(libs.kable)
                 implementation(libs.settings)
                 implementation(libs.uri)
                 implementation(libs.kmpnotifier)
