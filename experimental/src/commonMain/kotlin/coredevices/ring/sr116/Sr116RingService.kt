@@ -11,6 +11,7 @@ import coredevices.ring.sr116.Sr116Protocol.AudioState
 import coredevices.ring.sr116.Sr116Protocol.Cmd
 import coredevices.ring.sr116.Sr116Protocol.u16
 import coredevices.ring.storage.RecordingStorage
+import coredevices.util.Platform
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -60,6 +61,7 @@ class Sr116RingService(
     private val recordingStorage: RecordingStorage,
     private val recordingQueue: RecordingProcessingQueue,
     private val scope: RecordingBackgroundScope,
+    private val platform: Platform,
 ) {
     private val logger = Logger.withTag("Sr116Ring")
     private val dispatcher = Dispatchers.Default.limitedParallelism(1)
@@ -179,8 +181,12 @@ class Sr116RingService(
         }
         launch {
             for (unit in pulls) {
-                delay(1.seconds)
-                pullAll(link)
+                platform.runWithBgTask("sr116_pull") {
+                    withContext(dispatcher) {
+                        delay(1.seconds)
+                        pullAll(link)
+                    }
+                }
                 publish()
             }
         }
@@ -215,11 +221,18 @@ class Sr116RingService(
             logger.i { "Memo saved as $fileId (${memo.frames.size * 20} ms), ${memo.remaining} left" }
             if (fileId != null) {
                 recordingQueue.queueLocalAudioProcessing(fileId)
+                scope.launch { platform.runWithBgTask("sr116_process") { awaitProcessing() } }
                 link.send(Cmd.LIGHT, byteArrayOf(1))
             }
             pulled++
             if (memo.remaining == 0) return
         }
+    }
+
+    /** Keeps iOS from suspending Jot while a memo is transcribed and filed. */
+    private suspend fun awaitProcessing() {
+        withTimeoutOrNull(5.seconds) { recordingQueue.activeTaskIds.first { it.isNotEmpty() } }
+        recordingQueue.activeTaskIds.first { it.isEmpty() }
     }
 
     private class Memo(val frames: List<ByteArray>, val remaining: Int)
