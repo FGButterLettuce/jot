@@ -15,6 +15,9 @@ import kotlinx.cinterop.readBytes
 import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.set
 import kotlinx.cinterop.usePinned
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import platform.AVFAudio.AVAudioPCMFormatInt16
 import platform.AVFAudio.AVAudioCompressedBuffer
 import platform.AVFAudio.AVAudioConverter
@@ -26,9 +29,13 @@ import platform.AVFAudio.AVAudioPCMBuffer
 import platform.CoreAudioTypes.AudioStreamBasicDescription
 import platform.CoreAudioTypes.kAudioFormatOpus
 import platform.CoreBluetooth.CBCentralManager
+import platform.CoreBluetooth.CBCentralManagerDelegateProtocol
+import platform.CoreBluetooth.CBManagerStatePoweredOn
 import platform.CoreBluetooth.CBPeripheral
 import platform.CoreBluetooth.CBUUID
+import platform.darwin.NSObject
 import platform.posix.memcpy
+import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
 private val logger = Logger.withTag("Sr116Platform")
@@ -41,7 +48,7 @@ internal actual fun configureSr116Central() {
     }
 }
 
-internal actual fun sr116Peripheral(identifier: String, name: String): Peripheral? {
+internal actual suspend fun sr116Peripheral(identifier: String, name: String): Peripheral? {
     val uuid = runCatching { Uuid.parse(identifier) }.getOrNull() ?: return null
     fromUuid(uuid)?.let { return it }
     // Peripherals the system already holds only resolve after asking for connected peripherals.
@@ -55,12 +62,38 @@ private fun fromUuid(uuid: Uuid): Peripheral? = try {
     null
 }
 
-internal actual fun sr116ConnectedRings(): List<Sr116SavedRing> {
+private const val HID_SERVICE = "1812"
+private val heldRings by lazy { HeldRings() }
+
+internal actual suspend fun sr116ConnectedRings(): List<Sr116SavedRing> = heldRings.retrieve()
+
+/** Asks iOS for rings it already holds; a connected ring no longer advertises, so a scan can't see it. */
+private class HeldRings : NSObject(), CBCentralManagerDelegateProtocol {
+    private val poweredOn = MutableStateFlow(false)
+    private val manager = CBCentralManager(delegate = this, queue = null)
+
+    override fun centralManagerDidUpdateState(central: CBCentralManager) {
+        poweredOn.value = central.state == CBManagerStatePoweredOn
+    }
+
+    suspend fun retrieve(): List<Sr116SavedRing> {
+        if (withTimeoutOrNull(5.seconds) { poweredOn.first { it } } == null) {
+            logger.w { "Bluetooth not powered on (state ${manager.state})" }
+            return emptyList()
+        }
+        val ringService = connected(Sr116Protocol.SERVICE.toString())
+        val hid = connected(HID_SERVICE).filter { p ->
+            val name = p.name?.uppercase() ?: return@filter false
+            Sr116Protocol.NAME_PREFIXES.any { name.startsWith(it) }
+        }
+        val rings = (ringService + hid).distinctBy { it.identifier.UUIDString }
+        logger.i { "Rings held by iOS: ${rings.map { it.name }}" }
+        return rings.map { Sr116SavedRing(it.identifier.UUIDString.lowercase(), it.name ?: "Ring") }
+    }
+
     @Suppress("UNCHECKED_CAST")
-    val held = CBCentralManager().retrieveConnectedPeripheralsWithServices(
-        listOf(CBUUID.UUIDWithString(Sr116Protocol.SERVICE.toString()))
-    ) as List<CBPeripheral>
-    return held.map { Sr116SavedRing(it.identifier.UUIDString.lowercase(), it.name ?: "Ring") }
+    private fun connected(service: String): List<CBPeripheral> =
+        manager.retrieveConnectedPeripheralsWithServices(listOf(CBUUID.UUIDWithString(service))) as List<CBPeripheral>
 }
 
 @OptIn(ExperimentalForeignApi::class)
