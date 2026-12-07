@@ -45,6 +45,9 @@ import coreapp.ring.generated.resources.jot_ring_setting_up
 import coredevices.ring.sr116.Sr116RingService
 import coredevices.ring.sr116.Sr116Status
 import coredevices.ring.ui.theme.IndexTheme
+import coredevices.util.Permission
+import coredevices.util.PermissionRequester
+import coredevices.util.rememberUiContext
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -82,6 +85,8 @@ fun Sr116RingSection(modifier: Modifier = Modifier) {
     val status by service.status.collectAsState()
     val saved by service.savedRing.collectAsState()
     val scope = rememberCoroutineScope()
+    val permissionRequester = koinInject<PermissionRequester>()
+    val uiContext = rememberUiContext()
     var searching by remember { mutableStateOf(false) }
     var notFound by remember { mutableStateOf(false) }
 
@@ -121,6 +126,9 @@ fun Sr116RingSection(modifier: Modifier = Modifier) {
                     scope.launch {
                         notFound = !service.setUp()
                         searching = false
+                        if (!notFound && uiContext != null && !permissionRequester.hasPermission(Permission.SpeechRecognizer)) {
+                            permissionRequester.requestPermission(Permission.SpeechRecognizer, uiContext)
+                        }
                     }
                 },
                 enabled = !searching,
