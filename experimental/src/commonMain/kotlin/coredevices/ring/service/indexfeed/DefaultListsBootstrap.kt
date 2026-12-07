@@ -55,27 +55,10 @@ class DefaultListsBootstrap(
             return remote
         }
 
-        maybeAdd(LIST_NOTES_SELF_ID) {
-            ListDocument(
-                createdAt = now, updatedAt = now,
-                title = "Notes to self", icon = "📓",
-                listKind = "note", seed = SEED_NOTES_SELF,
-            )
-        }
-        val todosSnapshot = maybeAdd(LIST_TODOS_ID) {
-            ListDocument(
-                createdAt = now, updatedAt = now,
-                title = TODOS_RENAMED_TITLE, icon = "⏰",
-                listKind = "note", seed = SEED_TODOS,
-            )
-        }
-        maybeAdd(LIST_SHOPPING_ID) {
-            ListDocument(
-                createdAt = now, updatedAt = now,
-                title = "Shopping list", icon = "🛒",
-                listKind = "checklist", seed = SEED_SHOPPING,
-            )
-        }
+        val defaults = defaultLists(now)
+        maybeAdd(LIST_NOTES_SELF_ID) { defaults.getValue(LIST_NOTES_SELF_ID) }
+        val todosSnapshot = maybeAdd(LIST_TODOS_ID) { defaults.getValue(LIST_TODOS_ID) }
+        maybeAdd(LIST_SHOPPING_ID) { defaults.getValue(LIST_SHOPPING_ID) }
 
         // One-time rename for users seeded before the "Todos" → "Reminders"
         // rename. Gated on the stored title still being the old default, so a
@@ -94,6 +77,31 @@ class DefaultListsBootstrap(
         repo.writeBatch(toWrite)
         return true
     }
+
+    /** Jot has no Firebase account, so the default lists are created on the device only. */
+    suspend fun ensureLocal() {
+        defaultLists(Clock.System.now())
+            .filterKeys { repo.getById(it) == null }
+            .forEach { (id, doc) -> repo.upsertLocal(id, doc) }
+    }
+
+    private fun defaultLists(now: Instant): Map<String, ListDocument> = mapOf(
+        LIST_NOTES_SELF_ID to ListDocument(
+            createdAt = now, updatedAt = now,
+            title = "Notes to self", icon = "📓",
+            listKind = "note", seed = SEED_NOTES_SELF,
+        ),
+        LIST_TODOS_ID to ListDocument(
+            createdAt = now, updatedAt = now,
+            title = TODOS_RENAMED_TITLE, icon = "⏰",
+            listKind = "note", seed = SEED_TODOS,
+        ),
+        LIST_SHOPPING_ID to ListDocument(
+            createdAt = now, updatedAt = now,
+            title = "Shopping list", icon = "🛒",
+            listKind = "checklist", seed = SEED_SHOPPING,
+        ),
+    )
 
     /** Returns true when a rename write happened this call. */
     private suspend fun maybeRenameDefaultTodos(snapshot: DocumentSnapshot?, now: Instant): Boolean {

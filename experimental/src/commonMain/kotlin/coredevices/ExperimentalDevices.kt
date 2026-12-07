@@ -98,6 +98,7 @@ class ExperimentalDevices(
             }
         )
         indexFeedSyncService.hashCode()
+        scope.launch { defaultListsBootstrap.ensureLocal() }
         geofenceLocationSyncService.start()
         // Arm alarms for any reminder synced in while this device was away, then keep them in
         // step as items sync (a new phone, the web app, a second device).
