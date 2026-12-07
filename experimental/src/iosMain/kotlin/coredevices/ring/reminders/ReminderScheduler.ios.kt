@@ -120,6 +120,7 @@ actual class ReminderScheduler(
             identifier = REMINDER_ACTION_DONE,
             title = getString(Res.string.reminder_notif_done),
             options = 0u, // background action: marks done without bringing the app to the foreground
+            icon = null,
         )
         val category = UNNotificationCategory.categoryWithIdentifier(
             identifier = REMINDER_CATEGORY_ID,

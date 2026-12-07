@@ -105,8 +105,8 @@ private suspend fun ensureCategoryRegistered() = categoryLock.withLock {
     fun category(id: String, suffix: String, canAllow: Boolean = true) = UNNotificationCategory.categoryWithIdentifier(
         id,
         listOfNotNull(
-            UNNotificationAction.actionWithIdentifier(ACTION_DENY, "Deny$suffix", 0u),
-            UNNotificationAction.actionWithIdentifier(ACTION_ALLOW, "Allow$suffix", 0u).takeIf { canAllow },
+            UNNotificationAction.actionWithIdentifier(ACTION_DENY, "Deny$suffix", 0u, null),
+            UNNotificationAction.actionWithIdentifier(ACTION_ALLOW, "Allow$suffix", 0u, null).takeIf { canAllow },
         ),
         emptyList<String>(),
         0u,

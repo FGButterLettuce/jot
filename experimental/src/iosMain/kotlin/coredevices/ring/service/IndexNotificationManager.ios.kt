@@ -85,6 +85,7 @@ actual class PlatformIndexNotificationManager(
                     identifier = "action-$index",
                     title = action.title,
                     options = if (action.background) 0u else UNNotificationActionOptionForeground,
+                    icon = null,
                 )
             }
             val category = UNNotificationCategory.categoryWithIdentifier(
