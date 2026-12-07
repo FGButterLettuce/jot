@@ -26,9 +26,9 @@ object BuiltInIntegrationProviders {
     object Index : IntegrationProvider, KoinComponent {
         override val id = "index"
         override val title = "Built-in"
-        override val notesTitle = "Index Notes"
-        override val remindersTitle = "Index Reminders"
-        override val listsTitle = "Index Lists"
+        override val notesTitle = "Jot Notes"
+        override val remindersTitle = "Jot Reminders"
+        override val listsTitle = "Jot Lists"
         override val supports = setOf(Note, Reminder, IntegrationSupport.List)
         override val storesItemsLocally = true
         override suspend fun isAuthorized() = true

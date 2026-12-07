@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 class ObsidianPreferences(private val settings: Settings) {
 
     companion object {
-        const val DEFAULT_SUBFOLDER = "Index Inbox"
+        const val DEFAULT_SUBFOLDER = "Jot Inbox"
         private const val HANDLE_KEY = "obsidian_vault_handle"
         private const val NAME_KEY = "obsidian_vault_name"
         private const val MODE_KEY = "obsidian_mode"

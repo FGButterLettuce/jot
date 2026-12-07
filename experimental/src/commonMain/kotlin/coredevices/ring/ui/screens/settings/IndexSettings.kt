@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.Button
@@ -56,7 +55,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -107,8 +105,6 @@ import coreapp.ring.generated.resources.settings_index_timers_alarms_subtitle
 import coreapp.ring.generated.resources.settings_index_validate_choices
 import coreapp.ring.generated.resources.settings_index_validate_choices_subtitle
 import coreapp.ring.generated.resources.settings_index_version
-import coreapp.ring.generated.resources.settings_index_web
-import coreapp.ring.generated.resources.settings_index_web_subtitle
 import coreapp.util.generated.resources.back
 import coreapp.util.generated.resources.cancel
 import coreapp.util.generated.resources.ok
@@ -435,21 +431,6 @@ fun IndexSettings(coreNav: CoreNav) {
                             title = stringResource(Res.string.settings_index_timers_alarms),
                             subtitle = stringResource(Res.string.settings_index_timers_alarms_subtitle),
                             onClick = { coreNav.navigateTo(RingRoutes.TimersAndAlarms) },
-                        )
-                    }
-                }
-                item {
-                    val uriHandler = LocalUriHandler.current
-                    SettingsRow(
-                        title = stringResource(Res.string.settings_index_web),
-                        subtitle = stringResource(Res.string.settings_index_web_subtitle),
-                        onClick = { uriHandler.openUrlSafely("https://index.rePebble.com") },
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.OpenInNew,
-                            contentDescription = null,
-                            tint = colors.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp),
                         )
                     }
                 }

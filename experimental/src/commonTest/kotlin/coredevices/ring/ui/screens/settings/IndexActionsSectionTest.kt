@@ -102,10 +102,10 @@ class IndexActionsSectionTest {
 
     @Test
     fun `built-in providers are branded Index on the settings screen`() {
-        assertEquals("Index Notes", Index.notesTitle)
-        assertEquals("Index Reminders", Index.remindersTitle)
+        assertEquals("Jot Notes", Index.notesTitle)
+        assertEquals("Jot Reminders", Index.remindersTitle)
         assertEquals(
-            "Index Reminders",
+            "Jot Reminders",
             captureDestinationLabel(DefaultCaptureType.Reminder, Index, Index)
         )
     }

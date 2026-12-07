@@ -107,7 +107,7 @@ class BackupManager(
             val total = runCatching { firestoreRecordingsDao.getCount().toInt() }.getOrNull()
 
             val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
-            val zipPath = Path(recordingStorage.getCacheDirectory(), "$today Pebble Index backup.zip")
+            val zipPath = Path(recordingStorage.getCacheDirectory(), "$today Jot backup.zip")
 
             var decryptSkipped = 0
             val recordings = allRecordingDocuments().mapNotNull { (firestoreId, rawDoc) ->

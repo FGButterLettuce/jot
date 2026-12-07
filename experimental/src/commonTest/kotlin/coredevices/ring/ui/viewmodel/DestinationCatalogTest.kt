@@ -44,7 +44,7 @@ class DestinationCatalogTest {
 
     @Test
     fun installedProvidersAreTitledForTheKindAndMarkedConnected() = runTest {
-        val index = FakeProvider("index", "Index", storesItemsLocally = true, notesTitle = "Index Notes")
+        val index = FakeProvider("index", "Index", storesItemsLocally = true, notesTitle = "Jot Notes")
         val notion = FakeProvider("notion", "Notion", supports = setOf(IntegrationSupport.Note), authorized = false, isExternalPlugin = true)
         val fixture = Fixture(builtIn = listOf(index, notion))
 
@@ -52,7 +52,7 @@ class DestinationCatalogTest {
 
         assertEquals(
             listOf(
-                DestinationItem.Installed(index, "Index Notes", connected = true, hasLockerPage = false),
+                DestinationItem.Installed(index, "Jot Notes", connected = true, hasLockerPage = false),
                 DestinationItem.Installed(notion, "Notion", connected = false, hasLockerPage = false),
             ),
             items,

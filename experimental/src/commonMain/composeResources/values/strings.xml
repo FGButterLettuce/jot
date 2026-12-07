@@ -159,14 +159,14 @@
     <!-- %1$s is an uppercase relative time, e.g. 5 MIN AGO -->
     <string name="feed_recorded_ago">RECORDED · %1$s</string>
     <!-- Fallback title for a recording -->
-    <string name="feed_index_recording">Index Recording</string>
+    <string name="feed_index_recording">Jot recording</string>
     <string name="feed_all_notes">All notes</string>
     <string name="feed_no_matching_lists">No matching lists.</string>
     <string name="feed_no_lists_yet">No lists yet.</string>
     <!-- Title of the section/screen listing questions the user asked Index -->
     <string name="feed_you_asked">You asked</string>
     <string name="feed_no_matching_questions">No matching questions.</string>
-    <string name="feed_no_questions_yet">No questions yet. Ask your Index.</string>
+    <string name="feed_no_questions_yet">No questions yet. Ask Jot anything.</string>
     <string name="feed_not_found">Not found</string>
     <string name="feed_item_gone">This item is gone.</string>
     <!-- Sort order label -->
@@ -180,7 +180,7 @@
     <!-- Sort order label -->
     <string name="feed_sort_due_date">Due date</string>
     <string name="feed_no_recordings_yet">No recordings yet.</string>
-    <string name="feed_index_feed_title">Index feed</string>
+    <string name="feed_index_feed_title">Jot feed</string>
     <string name="feed_processing">Processing…</string>
     <string name="feed_transferring">Transferring…</string>
     <string name="feed_no_speech_detected">No speech detected</string>
@@ -345,9 +345,9 @@
     <string name="recording_vm_export_failed">Couldn't export recording</string>
     <string name="recording_vm_no_file_to_export">No recording file to export</string>
     <string name="recording_vm_retrying">Retrying...</string>
-    <string name="ring_diagnostics_unreachable">Couldn't reach your Index 01</string>
+    <string name="ring_diagnostics_unreachable">Couldn't reach your ring</string>
     <string name="timers_alarms_title">Timers &amp; alarms</string>
-    <string name="timers_alarms_empty">No timers or alarms. Ask your Index to set one.</string>
+    <string name="timers_alarms_empty">No timers or alarms. Ask Jot to set one.</string>
     <string name="timers_alarms_timers">Timers</string>
     <string name="timers_alarms_alarms">Alarms</string>
     <!-- %1$s is a duration, e.g. "20 min" -->
@@ -390,7 +390,7 @@
     <string name="webhook_vm_save_failed">Could not save webhook</string>
     <string name="index_notif_transfer_failed">Transfer failed</string>
     <string name="index_notif_agent_error">Agent processing error</string>
-    <string name="index_notif_transcribe_failed">Unable to transcribe Index recording</string>
+    <string name="index_notif_transcribe_failed">Unable to transcribe recording</string>
     <string name="index_notif_action_error">Error performing action</string>
     <string name="index_notif_reminder_set">Reminder set for %1$s, %2$s</string>
     <string name="index_notif_alarm_set">Alarm set for %1$s</string>
@@ -402,15 +402,15 @@
     <string name="index_notif_email_to_me">Email to me</string>
     <string name="index_notif_send_to">Send to %1$s</string>
     <string name="index_notif_no_audio_title">No audio detected</string>
-    <string name="index_notif_no_audio_text">No speech was detected in your Index 01 recording.</string>
-    <string name="index_notif_pairing_title">Index 01 Pairing Issue</string>
-    <string name="index_notif_pairing_text">Your Index 01 requires re-pairing to function correctly. Tap for info.</string>
-    <string name="index_notif_evicted_title">Some Index 01 recordings were lost</string>
-    <string name="index_notif_evicted_text">Your Index 01's storage filled up before it could sync with your phone, so the oldest recordings were overwritten.</string>
-    <string name="index_notif_recovering_title">Recovering your Index 01</string>
-    <string name="index_notif_recovering_text">Your Index 01 ran into a problem and is being restored.</string>
+    <string name="index_notif_no_audio_text">No speech was detected in your recording.</string>
+    <string name="index_notif_pairing_title">Ring pairing issue</string>
+    <string name="index_notif_pairing_text">Your ring needs re-pairing to work correctly. Tap for info.</string>
+    <string name="index_notif_evicted_title">Some ring recordings were lost</string>
+    <string name="index_notif_evicted_text">Your ring's storage filled up before it could sync with your phone, so the oldest recordings were overwritten.</string>
+    <string name="index_notif_recovering_title">Recovering your ring</string>
+    <string name="index_notif_recovering_text">Your ring ran into a problem and is being restored.</string>
     <string name="index_notif_legacy_title">%1$s needs relinking</string>
-    <string name="index_notif_legacy_text">The built-in %1$s integration will be removed soon. Tap to relink it as a plugin in Index settings.</string>
+    <string name="index_notif_legacy_text">The built-in %1$s integration will be removed soon. Tap to relink it as a plugin in Jot settings.</string>
     <string name="index_notif_speech_model_required_title">Speech model download required</string>
     <string name="index_notif_speech_model_required_text">Recordings can't be transcribed on this phone until the speech model is downloaded. Tap to download it.</string>
     <string name="index_notif_speech_model_pending_title">Speech model still downloading</string>
@@ -438,9 +438,9 @@
     <string name="reminder_notif_title">Reminder</string>
     <string name="local_clock_alarm">Alarm</string>
     <string name="ring_repair_required_title">Re-pairing required</string>
-    <string name="ring_repair_required_body">Please re-pair your Index 01 device to continue using it.</string>
-    <string name="ring_sync_bug_prompt_title">Index ran into a problem</string>
-    <string name="ring_sync_bug_prompt_body">We detected a data transfer error with a recent recording from your Index 01.\nSorry about that! Please help us improve by sending a bug report.</string>
+    <string name="ring_repair_required_body">Please re-pair your ring to continue using it.</string>
+    <string name="ring_sync_bug_prompt_title">Jot ran into a problem</string>
+    <string name="ring_sync_bug_prompt_body">We detected a data transfer error with a recent recording from your ring.\nSorry about that! Please help us improve by sending a bug report.</string>
     <string name="encryption_key_save_cancelled">Save cancelled. You can save the key later from the Backup menu.</string>
     <string name="encryption_key_gpm_not_set_up">Google Password Manager is not set up. Go to Settings &gt; Passwords &amp; Accounts to configure it.</string>
     <string name="encryption_key_gpm_save_failed">Could not save to Password Manager: %1$s</string>
@@ -466,24 +466,24 @@
     <string name="settings_notion_link_failed">Notion Link Failed</string>
     <string name="settings_notion_page_title">Notion Page</string>
     <string name="settings_notion_page_description">Choose the page to place your notes' Reminders list in.</string>
-    <string name="settings_notion_page_none">No pages found. Give Index access to a page in Notion, then try again.</string>
+    <string name="settings_notion_page_none">No pages found. Give Jot access to a page in Notion, then try again.</string>
     <string name="settings_notion_page_load_failed">Failed to load pages</string>
 
     <!-- Target calendar -->
     <string name="settings_target_calendar_title">Target Calendar</string>
-    <string name="settings_target_calendar_description">Choose the calendar Index adds events to.</string>
+    <string name="settings_target_calendar_description">Choose the calendar Jot adds events to.</string>
     <string name="settings_target_calendar_none">No calendars found.</string>
     <string name="settings_target_calendar_no_write_access">No write access</string>
 
     <!-- Diagnostics -->
-    <string name="settings_diagnostics_dialog_title">Index 01 Diagnostics</string>
+    <string name="settings_diagnostics_dialog_title">Ring Diagnostics</string>
     <string name="settings_diagnostics_start">Start</string>
     <string name="settings_diagnostics_try_again">Try Again</string>
     <string name="settings_diagnostics_file_bug_report">File Bug Report</string>
     <!-- %1$s is shown in bold: settings_diagnostics_intro_bold -->
-    <string name="settings_diagnostics_intro">This checks the Bluetooth connection between your phone and Index 01. %1$s then tap Start.</string>
+    <string name="settings_diagnostics_intro">This checks the Bluetooth connection between your phone and your ring. %1$s then tap Start.</string>
     <string name="settings_diagnostics_intro_bold">Place the device right next to your phone,</string>
-    <string name="settings_diagnostics_running">Keep your Index 01 next to your phone and click the button...</string>
+    <string name="settings_diagnostics_running">Keep your ring next to your phone and press its button...</string>
     <string name="settings_diagnostics_error">An error occurred: %1$s\nPlease try again ensuring you've clicked the button to wake up the device</string>
     <string name="settings_diagnostics_completed">Diagnostics complete. If support asked you to run this, file a bug report to send them the results.</string>
 
@@ -492,17 +492,17 @@
     <string name="settings_store_plugin_check_connection">Check your connection and try again.</string>
 
     <!-- Battery life -->
-    <string name="settings_battery_life_header">Index 01 Battery Life Estimate</string>
+    <string name="settings_battery_life_header">Ring Battery Life Estimate</string>
     <string name="settings_battery_life_no_data_title">Not enough data yet</string>
-    <string name="settings_battery_life_no_data_subtitle">Use your Index and we'll estimate how long its battery will last.</string>
+    <string name="settings_battery_life_no_data_subtitle">Use your ring and we'll estimate how long its battery will last.</string>
     <string name="settings_battery_life_almost_empty">Battery almost empty</string>
     <!-- %1$s: duration, e.g. "3 months" -->
     <string name="settings_battery_life_about_left">About %1$s left</string>
-    <string name="settings_battery_life_stop_soon">Your Index will stop working soon.</string>
+    <string name="settings_battery_life_stop_soon">Your ring will stop working soon.</string>
     <!-- %1$s: battery percentage, e.g. "80%"; %2$s: recording time, e.g. "11 sec" -->
     <string name="settings_battery_life_remaining_summary">%1$s remaining · %2$s of recording a day on average</string>
     <string name="settings_battery_life_learning">Learning your usage</string>
-    <string name="settings_battery_life_learning_progress">Day %1$d of %2$d — keep using your Index and an estimate will appear here.</string>
+    <string name="settings_battery_life_learning_progress">Day %1$d of %2$d — keep using your ring and an estimate will appear here.</string>
     <string name="settings_battery_life_seconds">%1$d sec</string>
     <string name="settings_battery_life_minutes">%1$d min</string>
     <plurals name="settings_battery_life_years">
@@ -523,8 +523,8 @@
     </plurals>
 
     <!-- Index agent actions -->
-    <string name="settings_actions_header">Index Agent</string>
-    <string name="settings_actions_description">Select what Index Agent can read and do.</string>
+    <string name="settings_actions_header">Jot Agent</string>
+    <string name="settings_actions_description">Select what Jot can read and do.</string>
     <!-- Lowercase, the %1$s link in settings_actions_sentence_note -->
     <string name="settings_actions_capture_type_note">note</string>
     <!-- Lowercase, the %1$s link in settings_actions_sentence_reminder -->
@@ -536,7 +536,7 @@
     <!-- %1$s and %2$s are tappable links: the word "reminder", then the destination app (e.g. Google Tasks) -->
     <string name="settings_actions_sentence_reminder">Any unclear requests become a %1$s in %2$s</string>
     <string name="settings_actions_capture_sheet_title">Any unclear requests become</string>
-    <string name="settings_actions_capture_sheet_subtitle">Used when Index can't tell what you meant.</string>
+    <string name="settings_actions_capture_sheet_subtitle">Used when Jot can't tell what you meant.</string>
     <string name="settings_actions_capture_note_subtitle">A thought to keep, nothing to do</string>
     <string name="settings_actions_capture_reminder_subtitle">Something you intend to do</string>
     <plurals name="settings_actions_contacts_count">
@@ -556,9 +556,9 @@
     <string name="settings_actions_beeper_messaging">Beeper Messaging</string>
     <string name="settings_actions_beeper_messaging_example">“Tell Jake I’m running late” → message to an approved contact</string>
     <string name="settings_actions_notification_reply">Reply to Notifications</string>
-    <string name="settings_actions_notification_reply_example">“Reply on my way” → reply to the notification on your Pebble watch</string>
+    <string name="settings_actions_notification_reply_example">“Reply on my way” → reply to the notification on your watch</string>
     <string name="settings_actions_bug_reports">Bug Reports</string>
-    <string name="settings_actions_bug_reports_example">“Create a bug report for Index, the light didn’t turn on” → sends a bug report</string>
+    <string name="settings_actions_bug_reports_example">“Create a bug report for Jot, the light didn’t turn on” → sends a bug report</string>
     <string name="settings_actions_mcp_server">MCP Server</string>
     <string name="settings_actions_grant_actions">Use actions</string>
     <string name="settings_actions_grant_sources">Use data sources</string>
@@ -586,7 +586,7 @@
     <!-- Plugin permission state -->
     <string name="settings_actions_allowed">Allowed</string>
     <!-- %1$s is shown in bold: settings_gesture_dest_index_agent -->
-    <string name="settings_actions_no_agent">Nothing routes to the Index agent right now, so actions are off. Point a gesture at %1$s above to turn them back on.</string>
+    <string name="settings_actions_no_agent">Nothing routes to the Jot agent right now, so actions are off. Point a gesture at %1$s above to turn them back on.</string>
     <string name="settings_actions_plugin">Plugin</string>
     <string name="settings_actions_get_more">Get more</string>
     <string name="settings_actions_add_more_later">You can add more from Settings later</string>
@@ -600,7 +600,7 @@
     <string name="settings_gesture_dest_play_pause">Play/Pause</string>
     <string name="settings_gesture_dest_next_track">Next track</string>
     <string name="settings_gesture_dest_previous_track">Previous track</string>
-    <string name="settings_gesture_dest_index_agent">Index agent</string>
+    <string name="settings_gesture_dest_index_agent">Jot agent</string>
     <string name="settings_gesture_dest_local_agent">Local agent</string>
     <string name="settings_gesture_dest_web_search">Web search</string>
     <string name="settings_gesture_dest_webhook_only">Webhook only</string>
@@ -613,7 +613,7 @@
     <string name="settings_gesture_option_play_pause">Play or pause music</string>
     <string name="settings_gesture_option_next_track">Skip to the next track</string>
     <string name="settings_gesture_option_webhook">Send to webhook</string>
-    <string name="settings_gesture_option_agent_command">Run an Index agent command</string>
+    <string name="settings_gesture_option_agent_command">Run a Jot agent command</string>
     <string name="settings_gesture_option_previous_track">Go back to the last track</string>
     <string name="settings_gesture_sub_index_agent">Takes actions for you in the cloud, on this phone when offline</string>
     <string name="settings_gesture_sub_local_agent">Runs on this phone only. Experimental, supports fewer actions</string>
@@ -628,7 +628,7 @@
     <string name="settings_gesture_configure">Configure</string>
     <string name="settings_gesture_command">Command</string>
     <string name="settings_gesture_command_placeholder">Unlock front door</string>
-    <string name="settings_gesture_command_help">Runs as if you'd said it to Index, using your plugins and actions. For example: "Unlock front door", "Turn off the living room lights" or "Start a 25 minute timer"</string>
+    <string name="settings_gesture_command_help">Runs as if you'd said it to Jot, using your plugins and actions. For example: "Unlock front door", "Turn off the living room lights" or "Start a 25 minute timer"</string>
     <string name="settings_gesture_also_send_to_webhook">Also send to webhook</string>
     <string name="settings_gesture_webhook_settings">Webhook settings</string>
     <string name="settings_gesture_other_agents">Other agents</string>
@@ -644,11 +644,11 @@
     <string name="settings_index_legacy_reminders">Reminders</string>
     <string name="settings_index_legacy_lists">Lists</string>
     <string name="settings_index_legacy_shortcut">Notification shortcut</string>
-    <string name="settings_index_new_to_index">New to Index 01?</string>
+    <string name="settings_index_new_to_index">New to Jot?</string>
     <string name="settings_index_new_to_index_description">It's a new kind of gadget! A quick read goes a long way.</string>
     <string name="settings_index_getting_started_guide">Getting Started Guide</string>
     <string name="settings_index_faq">FAQ</string>
-    <string name="settings_index_paired_to_index">Paired to Index 01</string>
+    <string name="settings_index_paired_to_index">Paired to your ring</string>
     <string name="settings_index_no_ring_paired">No Ring Paired</string>
     <string name="settings_index_paired">Paired</string>
     <string name="settings_index_not_paired">Not paired</string>
@@ -656,7 +656,7 @@
     <string name="settings_index_speech_recognition">Speech Recognition</string>
     <string name="settings_index_advanced">Advanced</string>
     <string name="settings_index_timers_alarms">Timers &amp; alarms</string>
-    <string name="settings_index_timers_alarms_subtitle">View and cancel timers and alarms set by your Index</string>
+    <string name="settings_index_timers_alarms_subtitle">View and cancel timers and alarms set by Jot</string>
     <string name="settings_index_web">Index on the web (experimental)</string>
     <string name="settings_index_web_subtitle">View your Index notes and reminders in a browser at index.rePebble.com</string>
     <string name="settings_index_backup">Backup</string>
@@ -670,9 +670,9 @@
     <string name="settings_index_firmware_version">Ring Firmware Version</string>
     <string name="settings_index_firmware_not_seen">Not yet seen device</string>
     <string name="settings_index_diagnostics">Diagnostics</string>
-    <string name="settings_index_diagnostics_subtitle">Record diagnostic information from your Index 01, only needed if support asks.</string>
+    <string name="settings_index_diagnostics_subtitle">Record diagnostic information from your ring, only needed if support asks.</string>
     <string name="settings_index_disable_bt_sync">Disable Bluetooth Sync</string>
-    <string name="settings_index_disable_bt_sync_subtitle">Turn on if Pebble is also installed on another profile of this phone. Index can't sync when two profiles connect to the ring at once.</string>
+    <string name="settings_index_disable_bt_sync_subtitle">Turn on if Jot is also installed on another profile of this phone. It can't sync when two profiles connect to the ring at once.</string>
     <string name="settings_index_force_close">Please force close the app to apply</string>
     <string name="settings_index_pending_intent_scan">Use PendingIntent scan</string>
     <string name="settings_index_pending_intent_scan_subtitle">Improves background reliability and battery consumption</string>
@@ -687,9 +687,9 @@
     <string name="settings_beeper_allowed_contacts">Allowed Contacts</string>
     <string name="settings_beeper_permission_required">Beeper permission is required to access your contacts.</string>
     <string name="settings_beeper_grant_permission">Grant Permission</string>
-    <string name="settings_beeper_description">Contacts Index is allowed to message. Try saying "Message Alice - What's up?"</string>
+    <string name="settings_beeper_description">Contacts Jot is allowed to message. Try saying "Message Alice - What's up?"</string>
     <string name="settings_beeper_message_anyone">Message anyone</string>
-    <string name="settings_beeper_message_anyone_subtitle">Index asks you before messaging someone not on this list</string>
+    <string name="settings_beeper_message_anyone_subtitle">Jot asks you before messaging someone not on this list</string>
     <string name="settings_beeper_no_contacts">No contacts added yet.</string>
     <string name="settings_beeper_nickname_value">Nickname: %1$s</string>
     <string name="settings_beeper_nickname">Nickname</string>
@@ -795,8 +795,8 @@
     <string name="settings_integration_notes">Notes</string>
     <string name="settings_integration_phone_calendar">Phone Calendar</string>
     <string name="settings_integration_calendar_blocked">Calendar access is blocked. Allow calendar access for the app in system settings, then try again.</string>
-    <string name="settings_integration_calendar_not_granted">Calendar access was not granted. Index can only add events to your calendar with this permission.</string>
-    <string name="settings_integration_calendar_description">Connect your phone's calendar so Index can add events when you ask. This grants the app calendar access.</string>
+    <string name="settings_integration_calendar_not_granted">Calendar access was not granted. Jot can only add events to your calendar with this permission.</string>
+    <string name="settings_integration_calendar_description">Connect your phone's calendar so Jot can add events when you ask. This grants the app calendar access.</string>
     <string name="settings_integration_calendar_connected">Phone Calendar connected.</string>
     <string name="settings_integration_sign_in_cancelled">Sign in was cancelled.</string>
     <string name="settings_integration_unknown_error">Unknown error</string>
@@ -817,17 +817,17 @@
     <string name="settings_integration_obsidian_separate_file">A separate file for each note</string>
     <string name="settings_integration_obsidian_separate_file_description">Saved as its own timestamped file</string>
     <string name="settings_integration_obsidian_main_note">Add to one main note</string>
-    <string name="settings_integration_obsidian_main_note_description">Everything is appended to Pebble Index.md</string>
+    <string name="settings_integration_obsidian_main_note_description">Everything is appended to Jot.md</string>
     <string name="settings_integration_obsidian_existing_note">Add to an existing note</string>
     <string name="settings_integration_obsidian_existing_note_description">Append to a note you choose</string>
     <string name="settings_integration_obsidian_subfolder">Subfolder</string>
     <string name="settings_integration_obsidian_subfolder_help">A folder inside your vault. Created if it doesn't exist.</string>
     <string name="settings_integration_obsidian_extra_tag">Extra tag (optional)</string>
     <string name="settings_integration_obsidian_extra_tag_placeholder">fleeting</string>
-    <string name="settings_integration_obsidian_extra_tag_help">Added to each new note's frontmatter alongside #index.</string>
-    <string name="settings_integration_obsidian_main_note_help">Creates Pebble Index.md in your vault if it doesn't exist yet.</string>
+    <string name="settings_integration_obsidian_extra_tag_help">Added to each new note's frontmatter alongside #jot.</string>
+    <string name="settings_integration_obsidian_main_note_help">Creates Jot.md in your vault if it doesn't exist yet.</string>
     <string name="settings_integration_obsidian_note_path">Note to append to</string>
-    <string name="settings_integration_obsidian_note_path_placeholder">Inbox/Index notes</string>
+    <string name="settings_integration_obsidian_note_path_placeholder">Inbox/Jot notes</string>
     <string name="settings_integration_obsidian_note_path_help">Path inside your vault, subfolders allowed. Created if it doesn't exist.</string>
     <string name="settings_integration_error">Error: %1$s</string>
     <string name="settings_integration_tasker_not_installed">Tasker is not installed. Install Tasker, then try again.</string>
@@ -839,7 +839,7 @@
     <string name="settings_integration_tasker_step2">2.  Attach a task — your text arrives in the %rs_text variable.</string>
     <!-- Keep %rs_package_name and coredevices.coreapp unchanged -->
     <string name="settings_integration_tasker_step3">3.  Optional: limit it to this app with %rs_package_name = coredevices.coreapp.</string>
-    <string name="settings_integration_tasker_connected">Tasker connected. Choose it for notes or reminders in Index settings.</string>
+    <string name="settings_integration_tasker_connected">Tasker connected. Choose it for notes or reminders in Jot settings.</string>
 
     <!-- HTTP MCP server -->
     <string name="settings_mcp_edit_title">Edit HTTP MCP Server</string>

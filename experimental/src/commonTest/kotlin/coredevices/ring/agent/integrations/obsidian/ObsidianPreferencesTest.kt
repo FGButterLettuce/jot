@@ -15,7 +15,7 @@ class ObsidianPreferencesTest {
         assertNull(prefs.vaultName.value)
         assertEquals(ObsidianMode.TIMESTAMPED_FILES, prefs.mode.value)
         assertEquals("", prefs.targetNote.value)
-        assertEquals("Index Inbox", prefs.subfolder.value)
+        assertEquals("Jot Inbox", prefs.subfolder.value)
         assertEquals("", prefs.customTag.value)
     }
 

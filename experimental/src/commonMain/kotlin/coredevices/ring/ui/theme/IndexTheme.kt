@@ -48,7 +48,7 @@ data class IndexColors(
     val outlineVariant: Color,
     val scrim: Color,
 
-    // Accent (Pebble red)
+    // Accent
     val primary: Color,
     val onPrimary: Color,
     val primaryContainer: Color,

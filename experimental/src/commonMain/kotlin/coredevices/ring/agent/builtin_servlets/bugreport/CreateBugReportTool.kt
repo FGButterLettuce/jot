@@ -55,7 +55,7 @@ class CreateBugReportTool(
                     "{\"success\": true}",
                     SemanticResult.ActionLogged(
                         toolName = TOOL_NAME,
-                        title = if (watch) "Watch bug report sent" else "Index bug report sent",
+                        title = if (watch) "Watch bug report sent" else "Jot bug report sent",
                         success = true,
                         body = args.description,
                     )

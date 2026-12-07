@@ -11,29 +11,29 @@ class ObsidianNoteFormatterTest {
 
     @Test
     fun timestampedFileNameIsZeroPaddedInSubfolder() {
-        val cfg = config(ObsidianMode.TIMESTAMPED_FILES, subfolder = "Index Inbox")
+        val cfg = config(ObsidianMode.TIMESTAMPED_FILES, subfolder = "Jot Inbox")
         val write = ObsidianNoteFormatter.plan(cfg, "hello", y, mo, d, h, mi)
         assertTrue(write is ObsidianWrite.NewFile)
         write as ObsidianWrite.NewFile
-        assertEquals("Index Inbox/2026-06-18 1405.md", write.fileName)
+        assertEquals("Jot Inbox/2026-06-18 1405.md", write.fileName)
     }
 
     @Test
     fun timestampedFileHasFrontmatterThenBody() {
-        val cfg = config(ObsidianMode.TIMESTAMPED_FILES, subfolder = "Index Inbox")
+        val cfg = config(ObsidianMode.TIMESTAMPED_FILES, subfolder = "Jot Inbox")
         val write = ObsidianNoteFormatter.plan(cfg, "buy milk", y, mo, d, h, mi) as ObsidianWrite.NewFile
         assertEquals(
-            "---\ncreated: 2026-06-18T14:05\ntags: [index]\n---\n\nbuy milk\n",
+            "---\ncreated: 2026-06-18T14:05\ntags: [jot]\n---\n\nbuy milk\n",
             write.content,
         )
     }
 
     @Test
     fun timestampedFileIncludesCustomTagAfterIndexTag() {
-        val cfg = config(ObsidianMode.TIMESTAMPED_FILES, subfolder = "Index Inbox", customTag = "fleeting")
+        val cfg = config(ObsidianMode.TIMESTAMPED_FILES, subfolder = "Jot Inbox", customTag = "fleeting")
         val write = ObsidianNoteFormatter.plan(cfg, "buy milk", y, mo, d, h, mi) as ObsidianWrite.NewFile
         assertEquals(
-            "---\ncreated: 2026-06-18T14:05\ntags: [index, fleeting]\n---\n\nbuy milk\n",
+            "---\ncreated: 2026-06-18T14:05\ntags: [jot, fleeting]\n---\n\nbuy milk\n",
             write.content,
         )
     }
@@ -42,14 +42,14 @@ class ObsidianNoteFormatterTest {
     fun timestampedFileSanitizesCustomTag() {
         val cfg = config(ObsidianMode.TIMESTAMPED_FILES, customTag = "#my notes")
         val write = ObsidianNoteFormatter.plan(cfg, "x", y, mo, d, h, mi) as ObsidianWrite.NewFile
-        assertTrue(write.content.contains("tags: [index, my-notes]"))
+        assertTrue(write.content.contains("tags: [jot, my-notes]"))
     }
 
     @Test
     fun blankCustomTagLeavesFrontmatterUnchanged() {
         val cfg = config(ObsidianMode.TIMESTAMPED_FILES, customTag = "  ")
         val write = ObsidianNoteFormatter.plan(cfg, "x", y, mo, d, h, mi) as ObsidianWrite.NewFile
-        assertTrue(write.content.contains("tags: [index]"))
+        assertTrue(write.content.contains("tags: [jot]"))
     }
 
     @Test
@@ -77,7 +77,7 @@ class ObsidianNoteFormatterTest {
         val write = ObsidianNoteFormatter.plan(cfg, "note text", y, mo, d, h, mi)
         assertTrue(write is ObsidianWrite.Append)
         write as ObsidianWrite.Append
-        assertEquals("Pebble Index.md", write.fileName)
+        assertEquals("Jot.md", write.fileName)
         assertEquals("## 2026-06-18 14:05\n\nnote text\n", write.block)
     }
 
@@ -102,7 +102,7 @@ class ObsidianNoteFormatterTest {
         assertEquals("a/b", ObsidianNoteFormatter.sanitizeSubfolder("a/../b"))
         assertEquals("x", ObsidianNoteFormatter.sanitizeSubfolder("/x/"))
         assertEquals("", ObsidianNoteFormatter.sanitizeSubfolder(".."))
-        assertEquals("Index Inbox", ObsidianNoteFormatter.sanitizeSubfolder("Index Inbox"))
+        assertEquals("Jot Inbox", ObsidianNoteFormatter.sanitizeSubfolder("Jot Inbox"))
     }
 
     @Test
@@ -126,9 +126,9 @@ class ObsidianNoteFormatterTest {
 
     @Test
     fun dedupeNameAppendsCounterUntilFree() {
-        val taken = setOf("Index Inbox/2026-06-18 1405.md", "Index Inbox/2026-06-18 1405 (2).md")
-        val free = ObsidianNoteFormatter.dedupeName("Index Inbox/2026-06-18 1405.md") { it in taken }
-        assertEquals("Index Inbox/2026-06-18 1405 (3).md", free)
+        val taken = setOf("Jot Inbox/2026-06-18 1405.md", "Jot Inbox/2026-06-18 1405 (2).md")
+        val free = ObsidianNoteFormatter.dedupeName("Jot Inbox/2026-06-18 1405.md") { it in taken }
+        assertEquals("Jot Inbox/2026-06-18 1405 (3).md", free)
     }
 
     @Test
@@ -140,7 +140,7 @@ class ObsidianNoteFormatterTest {
     private fun config(
         mode: ObsidianMode,
         targetNote: String = "",
-        subfolder: String = "Index Inbox",
+        subfolder: String = "Jot Inbox",
         customTag: String = "",
     ) = ObsidianConfig(mode = mode, targetNote = targetNote, subfolder = subfolder, customTag = customTag)
 }

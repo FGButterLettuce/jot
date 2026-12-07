@@ -5,7 +5,7 @@ data class ObsidianConfig(
     val mode: ObsidianMode,
     val targetNote: String,
     val subfolder: String,
-    /** Extra frontmatter tag for timestamped files, e.g. "fleeting". Blank = just "index". */
+    /** Extra frontmatter tag for timestamped files, e.g. "fleeting". Blank = just "jot". */
     val customTag: String = "",
 )
 
@@ -23,7 +23,7 @@ sealed interface ObsidianWrite {
  */
 object ObsidianNoteFormatter {
 
-    const val MAIN_NOTE_NAME = "Pebble Index.md"
+    const val MAIN_NOTE_NAME = "Jot.md"
 
     fun plan(config: ObsidianConfig, content: String, year: Int, month: Int, day: Int, hour: Int, minute: Int): ObsidianWrite {
         val date = "$year-${pad2(month)}-${pad2(day)}"
@@ -44,7 +44,7 @@ object ObsidianNoteFormatter {
     }
 
     private fun timestampedContent(isoMinute: String, content: String, customTag: String): String {
-        val tags = if (customTag.isEmpty()) "index" else "index, $customTag"
+        val tags = if (customTag.isEmpty()) "jot" else "jot, $customTag"
         return "---\ncreated: $isoMinute\ntags: [$tags]\n---\n\n${content.trimEnd()}\n"
     }
 

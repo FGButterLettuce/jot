@@ -59,25 +59,25 @@ class ObsidianIntegrationTest {
     fun timestampedModeWritesNewFileWithFrontmatter() = runTest {
         val vault = FakeVault()
         val prefs = ObsidianPreferences(MapSettings()).apply {
-            setVault("h", "vault"); setMode(ObsidianMode.TIMESTAMPED_FILES); setSubfolder("Index Inbox")
+            setVault("h", "vault"); setMode(ObsidianMode.TIMESTAMPED_FILES); setSubfolder("Jot Inbox")
         }
         val id = integration(vault, prefs).createNote("buy milk")
-        assertEquals("Index Inbox/2026-06-18 1405.md", id)
+        assertEquals("Jot Inbox/2026-06-18 1405.md", id)
         assertEquals(
-            "---\ncreated: 2026-06-18T14:05\ntags: [index]\n---\n\nbuy milk\n",
-            vault.files["Index Inbox/2026-06-18 1405.md"],
+            "---\ncreated: 2026-06-18T14:05\ntags: [jot]\n---\n\nbuy milk\n",
+            vault.files["Jot Inbox/2026-06-18 1405.md"],
         )
     }
 
     @Test
     fun timestampedModeDeDuplicatesOnCollision() = runTest {
         val vault = FakeVault()
-        vault.files["Index Inbox/2026-06-18 1405.md"] = "existing"
+        vault.files["Jot Inbox/2026-06-18 1405.md"] = "existing"
         val prefs = ObsidianPreferences(MapSettings()).apply {
-            setVault("h", "vault"); setMode(ObsidianMode.TIMESTAMPED_FILES); setSubfolder("Index Inbox")
+            setVault("h", "vault"); setMode(ObsidianMode.TIMESTAMPED_FILES); setSubfolder("Jot Inbox")
         }
         val id = integration(vault, prefs).createNote("second")
-        assertEquals("Index Inbox/2026-06-18 1405 (2).md", id)
+        assertEquals("Jot Inbox/2026-06-18 1405 (2).md", id)
     }
 
     @Test
@@ -94,15 +94,15 @@ class ObsidianIntegrationTest {
     @Test
     fun mainNoteModeAppendsToExistingFile() = runTest {
         val vault = FakeVault()
-        vault.files["Pebble Index.md"] = "# Pebble Index\nfirst"
+        vault.files["Jot.md"] = "# Jot\nfirst"
         val prefs = ObsidianPreferences(MapSettings()).apply {
             setVault("h", "vault"); setMode(ObsidianMode.MAIN_NOTE)
         }
         val id = integration(vault, prefs).createNote("second")
-        assertEquals("Pebble Index.md", id)
+        assertEquals("Jot.md", id)
         assertEquals(
-            "# Pebble Index\nfirst\n\n## 2026-06-18 14:05\n\nsecond\n",
-            vault.files["Pebble Index.md"],
+            "# Jot\nfirst\n\n## 2026-06-18 14:05\n\nsecond\n",
+            vault.files["Jot.md"],
         )
     }
 
@@ -113,7 +113,7 @@ class ObsidianIntegrationTest {
             setVault("h", "vault"); setMode(ObsidianMode.MAIN_NOTE)
         }
         integration(vault, prefs).createNote("hello")
-        assertEquals("## 2026-06-18 14:05\n\nhello\n", vault.files["Pebble Index.md"])
+        assertEquals("## 2026-06-18 14:05\n\nhello\n", vault.files["Jot.md"])
     }
 
     @Test

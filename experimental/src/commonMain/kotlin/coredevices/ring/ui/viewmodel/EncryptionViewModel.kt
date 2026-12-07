@@ -83,7 +83,7 @@ class EncryptionViewModel(
         uiContext: PlatformUiContext,
         keyBase64: String,
     ): Boolean = try {
-        saveQrCodeToPhotos(uiContext, keyBase64, "Index encryption key.png")
+        saveQrCodeToPhotos(uiContext, keyBase64, "Jot encryption key.png")
     } catch (e: Exception) {
         Logger.withTag("Encryption").w(e) { "Could not save key QR code to photos" }
         false
