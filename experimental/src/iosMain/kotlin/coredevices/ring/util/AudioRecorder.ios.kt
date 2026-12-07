@@ -37,7 +37,9 @@ actual class AudioRecorder : AutoCloseable {
     actual val sampleRate: Int = 16000
     private val session = AVAudioSession.sharedInstance()
     private val engine = AVAudioEngine()
-    private val mic = engine.inputNode
+    // Jot: read inputNode only after the session is in record mode; touching it earlier caches a
+    // 0 Hz input format and installTap throws an uncatchable NSException.
+    private val mic by lazy { engine.inputNode }
     private val logger = Logger.withTag("AudioRecorder")
     var availableChannel = Channel<Unit>()
 
@@ -52,9 +54,6 @@ actual class AudioRecorder : AutoCloseable {
     actual suspend fun startRecording(): RawSource {
         val ioThread = newSingleThreadContext("AudioRecorder-IO")
         withContext(Dispatchers.Main) {
-            engine.prepare()
-        }
-        withContext(Dispatchers.Main) {
             session.setCategory(AVAudioSessionCategoryRecord, null)
             session.setActive(true, null)
             val builtinMic = session.availableInputs
@@ -64,7 +63,12 @@ actual class AudioRecorder : AutoCloseable {
             session.setPreferredInput(builtinMic, null)
         }
         val micFormat = withContext(Dispatchers.Main) {
+            engine.prepare()
             mic.inputFormatForBus(0u)
+        }
+        if (micFormat.sampleRate <= 0.0 || micFormat.channelCount == 0u) {
+            withContext(Dispatchers.Main) { session.setActive(false, null) }
+            throw IllegalStateException("Microphone not available (input format ${micFormat.sampleRate} Hz, ${micFormat.channelCount} ch)")
         }
         val buf = Buffer()
         val targetFormat = AVAudioFormat(

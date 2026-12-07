@@ -16,6 +16,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.statusBars
@@ -148,7 +153,9 @@ fun IndexFeedScreen(
             .fillMaxSize()
             .background(colors.surface)
             .windowInsetsPadding(WindowInsets.statusBars)
-            .imePadding()
+            // Jot: no bottom tab bar under this screen, so keep clear of the home indicator
+            // (and the keyboard, which replaces it when open).
+            .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars).only(WindowInsetsSides.Bottom))
             .padding(contentPadding),
     ) {
         IndexHeader(
@@ -214,7 +221,13 @@ fun IndexFeedScreen(
                 }
             }
 
-            if (state.todosPreview.isNotEmpty() || (!state.searching && state.totalTodos == 0)) {
+            val feedEmpty = !state.searching && state.recordings.isEmpty() && state.pendingTransfers.isEmpty() &&
+                state.totalTodos == 0 && state.notesLists.isEmpty() && state.answersPreview.isEmpty()
+            if (feedEmpty) {
+                item("jot-welcome") { JotWelcome(coreNav) }
+            }
+
+            if (!feedEmpty && (state.todosPreview.isNotEmpty() || (!state.searching && state.totalTodos == 0))) {
                 item("todos-header") {
                     FeedSectionHeader(
                         left = stringResource(Res.string.feed_reminders),
@@ -302,7 +315,7 @@ fun IndexFeedScreen(
             // Match the 12dp side gutters; add an 8dp bottom gap so the
             // chat bar doesn't touch the WatchHomeScreen tab bar that
             // hosts this screen (May 8 fix).
-            modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 10.dp),
             onTextSubmit = vm::submitText,
         )
     }

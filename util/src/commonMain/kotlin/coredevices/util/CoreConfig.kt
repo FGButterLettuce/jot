@@ -130,7 +130,8 @@ data class CoreConfig(
 
 @Serializable
 data class STTConfig(
-    val mode: CactusSTTMode = CactusSTTMode.RemoteOnly,
+    // Jot: no Pebble cloud STT; default to Apple on-device SpeechAnalyzer (iOS 26+).
+    val mode: CactusSTTMode = CactusSTTMode.PlatformOnly,
     val modelName: String? = null,
     /** ISO 639-1 language code. Null means auto-detect. */
     val spokenLanguage: String? = null,

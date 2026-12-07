@@ -11,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.navigation.NavDeepLink
-import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.NavUri
 import androidx.navigation.compose.NavHost
@@ -19,20 +18,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
 import androidx.navigation.toRoute
 import co.touchlab.kermit.Logger
-import coredevices.ring.ui.navigation.RingRoute
+import coredevices.coreapp.ui.JotHome
+import coredevices.coreapp.ui.JotRoutes
 import coredevices.coreapp.ui.SpeechModelDownloadDialog
 import coredevices.coreapp.ui.screens.BugReportScreen
 import coredevices.coreapp.ui.screens.BugReportsListScreen
 import coredevices.coreapp.ui.screens.OnboardingScreen
 import coredevices.coreapp.ui.screens.ringonboarding.RingOnboardingScreen
 import coredevices.coreapp.ui.screens.ViewBugReportScreen
-import coredevices.coreapp.ui.screens.WatchOnboardingScreen
-import coredevices.pebble.PebbleDeepLinkHandler
-import coredevices.pebble.ui.PebbleRoutes
-import coredevices.pebble.ui.addPebbleRoutes
-import coredevices.pebble.ui.toNavBarRoute
 import coredevices.ring.ui.navigation.addRingRoutes
-import coredevices.ring.ui.screens.IndexScreen
 import coredevices.ring.ui.theme.IndexThemeHost
 import coredevices.ui.GenericWebViewScreen
 import coredevices.util.BugReportContext
@@ -53,7 +47,6 @@ private val logger = Logger.withTag("AppNavHost")
 @Composable
 fun AppNavHost(navController: NavHostController, startDestination: Any) {
     val deepLinks: CoreDeepLinkHandler = koinInject()
-    val pebbleDeepLinks: PebbleDeepLinkHandler = koinInject()
     val scope = rememberCoroutineScope()
     LaunchedEffect(navController) { // React to NavController changes
         // This ensures the graph is available before doing any deep link
@@ -77,36 +70,11 @@ fun AppNavHost(navController: NavHostController, startDestination: Any) {
                         deepLinks.clearPendingDeepLink()
                     }
                 }
-                scope.launch {
-                    pebbleDeepLinks.navigateToPebbleDeepLink.collect { route ->
-                        if (route == null || route.consumed) {
-                            return@collect
-                        }
-                        val isOnWatchHome = navController.currentBackStackEntry?.destination?.hasRoute<PebbleRoutes.WatchHomeRoute>() == true
-                        // Pebble deep links need us to navigate to WatchHomeScreen - but only if we
-                        // aren't already there.
-                        if (!isOnWatchHome) {
-                            logger.d { "Navigating to WatchHomeRoute for pebble deep link" }
-                            navController.navigate(PebbleRoutes.WatchHomeRoute)
-                        }
-                    }
-                }
             }
     }
     val coreNav = remember {
         object : CoreNav {
             override fun navigateTo(route: CoreRoute) {
-                if (route is CommonRoutes.LockerAppRoute) {
-                    pebbleDeepLinks.navigateToTab(route.toNavBarRoute())
-                    return
-                }
-                if (route is CommonRoutes.LockerTabRoute) {
-                    pebbleDeepLinks.navigateToLockerTab(route.initialTab)
-                    return
-                }
-                if (route == PebbleRoutes.WatchHomeRoute) {
-                    navController.popBackStack(CommonRoutes.OnboardingRoute, true)
-                }
                 navController.navigate(route)
             }
 
@@ -117,7 +85,7 @@ fun AppNavHost(navController: NavHostController, startDestination: Any) {
             }
 
             override fun goBackToPebble() {
-                navController.popBackStack(PebbleRoutes.WatchHomeRoute, inclusive = false)
+                navController.popBackStack(JotRoutes.Home, inclusive = false)
             }
 
             override fun replaceWith(route: CoreRoute) {
@@ -128,17 +96,9 @@ fun AppNavHost(navController: NavHostController, startDestination: Any) {
     }
     NavHost(navController, startDestination = startDestination) {
         addRingRoutes(coreNav)
-        addPebbleRoutes(
-            coreNav,
-            indexScreen = { topBarParams, navBarNav, scopedCoreNav ->
-                // Use the inner-scoped CoreNav so inner navigations stay inside the bottom-nav.
-                IndexScreen(scopedCoreNav, topBarParams)
-            },
-            addExperimentalRoutes = { scopedCoreNav ->
-                addRingRoutes(scopedCoreNav)
-            },
-            isInnerScopedRoute = { it is RingRoute },
-        )
+        composable<JotRoutes.Home> {
+            JotHome(coreNav)
+        }
         dialog<CommonRoutes.SpeechModelDownloadDialog> {
             SpeechModelDownloadDialog(onDismiss = { coreNav.goBack() })
         }
@@ -204,11 +164,6 @@ fun AppNavHost(navController: NavHostController, startDestination: Any) {
             }
             composable<CommonRoutes.OnboardingRoute> {
                 OnboardingScreen(
-                    coreNav = coreNav,
-                )
-            }
-            composable<CommonRoutes.WatchOnboardingRoute> {
-                WatchOnboardingScreen(
                     coreNav = coreNav,
                 )
             }

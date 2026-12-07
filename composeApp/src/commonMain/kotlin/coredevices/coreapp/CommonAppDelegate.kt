@@ -186,18 +186,10 @@ class CommonAppDelegate(
         initCactus()
         pushMessaging.init()
         bugReports.init()
-        GlobalScope.launch(Dispatchers.Default) {
-            weatherFetcher.init()
-            withContext(Dispatchers.Main) {
-                experimentalDevices.init()
-            }
+        // Jot: Index only. Watch features (weather, locker, health, known-watch sync) stay off.
+        GlobalScope.launch(Dispatchers.Main) {
+            experimentalDevices.init()
         }
-        firestoreLocker.init()
-        firestoreKnownWatchesSync.init()
-        permissionSettingsSync.init()
-        permissionDecisionSync.init()
-        oneTimeSetLockerOrderMode()
-        platformHealthSync.startAutoSync(GlobalScope)
         GlobalScope.launch(Dispatchers.Default) {
             syncManager.resume()
         }
@@ -235,23 +227,9 @@ class CommonAppDelegate(
             }
             settings.putLong(KEY_LAST_PARTIAL_SYNC_MS, now.toEpochMilliseconds())
             val jobs = buildList {
-                add(
-                    scope.launch {
-                        weatherFetcher.fetchWeather(scope)
-                    }
-                )
-                add(
-                    scope.launch {
-                        platformHealthSync.sync()
-                        libPebble.requestHealthData()
-                    }
-                )
                 if (doFullSync) {
                     add(scope.launch {
                         coreAnalytics.processHeartbeat()
-                    })
-                    add(scope.launch {
-                        pebbleAppDelegate.performBackgroundWork(scope)
                     })
                     add(scope.launch {
                         appUpdate.updateAvailable.value

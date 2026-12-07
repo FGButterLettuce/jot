@@ -25,6 +25,10 @@ class CoreDeepLinkHandler {
      * with a missing or malformed id.
      */
     internal fun routeFor(uri: Uri): CoreRoute? {
+        // Jot: the Action Button's Capture Thought intent opens the recorder directly.
+        if ((uri.scheme == "jot" && uri.host == "capture") || (uri.scheme == "voiceapp" && uri.host == "listen")) {
+            return RingRoutes.ListenDialog
+        }
         if (uri.scheme != SCHEME || uri.host != HOST) return null
         val id = uri.getQueryParameter(ID_PARAM)?.takeIf { it.isNotBlank() }
         return when (uri.pathSegments.firstOrNull()) {

@@ -68,6 +68,10 @@ fun IndexComposeBarHost(
                     return@launch
                 }
             }
+            // Jot: on-device transcription (the default) also needs speech permission; ask once here.
+            if (uiContext != null && !permissionRequester.hasPermission(Permission.SpeechRecognizer)) {
+                permissionRequester.requestPermission(Permission.SpeechRecognizer, uiContext)
+            }
             val fileId = "manual_recording-${Uuid.random()}"
             currentFileId = fileId
             val recorder = koin.get<AudioRecorder>()

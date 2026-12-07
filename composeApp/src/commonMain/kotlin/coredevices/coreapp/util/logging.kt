@@ -53,6 +53,13 @@ fun initLogging() {
         }
     })
     Logger.addLogWriter(KoinPlatform.getKoin().get<FileLogWriter>())
+    // Jot: mirror Debug+ logs to stdout so `devicectl device process launch --console` shows them.
+    Logger.addLogWriter(object : LogWriter() {
+        override fun isLoggable(tag: String, severity: Severity) = severity >= Severity.Debug
+        override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
+            println("${severity.name.first()}/$tag: $message" + (throwable?.let { "\n" + it.stackTraceToString() } ?: ""))
+        }
+    })
     try {
         // Cactus logging is handled natively in the vendored SDK
     } catch (e: Exception) {

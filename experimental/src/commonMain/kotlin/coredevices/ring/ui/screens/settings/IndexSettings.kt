@@ -325,86 +325,14 @@ fun IndexSettings(coreNav: CoreNav) {
                 item { RelinkDestinationsCard(legacyDestinations) }
             }
 
-            // Getting Started guide + FAQ — Index 01 is a new kind of device,
-            // so steer everyone to the guide. Opens in the system browser.
+            // Jot: the user's own Claude key powers the agent (no Pebble backend, no ring).
             item {
-                val uriHandler = LocalUriHandler.current
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = colors.primaryContainer,
-                        contentColor = colors.onPrimaryContainer,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.MenuBook,
-                                contentDescription = null
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                stringResource(Res.string.settings_index_new_to_index),
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                        }
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            stringResource(Res.string.settings_index_new_to_index_description),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            // Inverted colors so the button stands out on the container card
-                            Button(
-                                onClick = { uriHandler.openUrlSafely("https://pbl.zip/index-guide") },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = colors.onPrimaryContainer,
-                                    contentColor = colors.primaryContainer,
-                                ),
-                                modifier = Modifier.weight(1f).height(40.dp)
-                            ) {
-                                Text(stringResource(Res.string.settings_index_getting_started_guide))
-                                Spacer(Modifier.width(6.dp))
-                                Icon(
-                                    Icons.AutoMirrored.Filled.OpenInNew,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                            OutlinedButton(
-                                onClick = { uriHandler.openUrlSafely("https://pbl.zip/index-faq") },
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    contentColor = colors.onPrimaryContainer,
-                                ),
-                                border = BorderStroke(
-                                    1.dp,
-                                    colors.onPrimaryContainer.copy(alpha = 0.5f)
-                                ),
-                                modifier = Modifier.height(40.dp),
-                            ) {
-                                Text(stringResource(Res.string.settings_index_faq))
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Device card
-            item {
-                IndexDeviceListItem(
-                    headline = when {
-                        ringPaired && currentRing != null -> (currentRing ?: "")
-                        ringPaired -> stringResource(Res.string.settings_index_paired_to_index)
-                        else -> stringResource(Res.string.settings_index_no_ring_paired)
-                    },
-                    supporting = stringResource(
-                        if (ringPaired) Res.string.settings_index_paired else Res.string.settings_index_not_paired
-                    ),
+                SectionHeader(
+                    title = "Claude",
+                    modifier = Modifier.padding(top = 8.dp, bottom = 2.dp, start = 16.dp, end = 16.dp)
                 )
             }
+            item { ClaudeKeySection() }
 
             // --- Button Actions section ---
             item {

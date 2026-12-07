@@ -47,7 +47,9 @@ import coredevices.ring.agent.integrations.UIEmailIntegration
 import coredevices.ring.api.ApiConfig
 import coredevices.ring.api.GoogleTasksApi
 import coredevices.ring.api.NenyaClient
-import coredevices.ring.api.NenyaClientImpl
+import coredevices.ring.api.ClaudeCredentials
+import coredevices.ring.api.ClaudeNenyaClient
+import coredevices.ring.api.platformClaudeKeyStorage
 import coredevices.ring.api.NotionApi
 import coredevices.ring.audio.M4aEncoder
 import coredevices.ring.database.Preferences
@@ -260,7 +262,9 @@ val experimentalModule = module {
         )
     }
 
-    singleOf(::NenyaClientImpl) bind NenyaClient::class
+    // Jot: no Pebble backend. The agent calls Claude directly with the user's own API key.
+    single { ClaudeCredentials(platformClaudeKeyStorage()) }
+    singleOf(::ClaudeNenyaClient) bind NenyaClient::class
     single<SystemOneAgent> { NenyaSystemOneAgent(get()) }
     singleOf(::RecordingIntentClassifier)
     singleOf(::SystemOneToolCallValidator) bind ToolCallValidator::class

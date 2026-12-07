@@ -1,6 +1,5 @@
 package coredevices.ring.ui.screens
 
-import BugReportButton
 import CoreNav
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AudioFile
@@ -65,11 +64,6 @@ fun IndexScreen(coreNav: CoreNav, topBarParams: TopBarParams) {
             coreNav = coreNav,
             scrollToTop = topBarParams.scrollToTop,
             headerActions = {
-                BugReportButton(
-                    coreNav,
-                    pebble = false,
-                    screenContext = mapOf("screen" to "IndexFeed"),
-                )
                 if (isDebugEnabled) {
                     IconButton(
                         onClick = { launchWavImportDialog(listOf("audio/*")) },

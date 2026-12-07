@@ -1,5 +1,8 @@
 package coredevices.ring.ui.viewmodel
 
+import coredevices.util.PermissionResult
+import PlatformUiContext
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
@@ -57,34 +60,51 @@ class ListenDialogViewModel(private val dismiss: () -> Unit): ViewModel(), KoinC
     private val mcpSessionFactory: McpSessionFactory by inject()
     private val recordingProcessingQueue: RecordingProcessingQueue by inject()
 
-    fun beginManualRecording() {
+    fun beginManualRecording(uiContext: PlatformUiContext? = null) {
         //TODO: Replace with recording operation pattern once we have a way to get the state updates out
         recordingJob = viewModelScope.launch {
             val mcpSession = mcpSessionFactory.create(this, lazyToolLoading = false)
             mcpSession.openSession()
-            if (!permissionRequester.hasPermission(Permission.RecordAudio)) {
-                onRecordingError(getString(Res.string.listen_dialog_mic_permission_denied))
-                return@launch
+            // Jot: ask for mic + on-device speech permission the first time, instead of failing.
+            for (permission in listOf(Permission.RecordAudio, Permission.SpeechRecognizer)) {
+                if (permissionRequester.hasPermission(permission)) continue
+                val granted = uiContext != null &&
+                    permissionRequester.requestPermission(permission, uiContext) == PermissionResult.Granted
+                if (!granted && permission == Permission.RecordAudio) {
+                    onRecordingError(getString(Res.string.listen_dialog_mic_permission_denied))
+                    return@launch
+                }
             }
             val fileName = "manual_recording-${Uuid.random()}"
             currentRecorder = get<AudioRecorder>()
-            currentRecorder!!.use { recorder ->
-                onRecordingStarted()
-                val source = recorder.startRecording()
-                val sink = recordingStorage.openRecordingSink(fileName, recorder.sampleRate, "audio/raw")
-                withContext(Dispatchers.IO) {
-                    source.use {
-                        sink.use {
-                            source.buffered().transferTo(sink)
+            try {
+                currentRecorder!!.use { recorder ->
+                    onRecordingStarted()
+                    val source = recorder.startRecording()
+                    val sink = recordingStorage.openRecordingSink(fileName, recorder.sampleRate, "audio/raw")
+                    withContext(Dispatchers.IO) {
+                        source.use {
+                            sink.use {
+                                try {
+                                    source.buffered().transferTo(sink)
+                                } catch (_: kotlinx.io.EOFException) {
+                                    // Jot: stopRecording() ends the stream this way; it's the normal finish.
+                                }
+                            }
                         }
                     }
+                    appScope.launch(Dispatchers.IO) {
+                        recordingProcessingQueue.queueLocalAudioProcessing(fileId = fileName)
+                        recordingStorage.persistRecording(fileName)
+                        logger.i { "Persisted recording $fileName" }
+                    }
+                    onRecordingCompleted()
                 }
-                appScope.launch(Dispatchers.IO) {
-                    recordingProcessingQueue.queueLocalAudioProcessing(fileId = fileName)
-                    recordingStorage.persistRecording(fileName)
-                    logger.i { "Persisted recording $fileName" }
-                }
-                onRecordingCompleted()
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                logger.e(e) { "Manual recording failed" }
+                onRecordingError(e.message ?: "Recording failed")
+                return@launch
             }
             withTimeout(3.seconds) {
                 mcpSession.closeSession()

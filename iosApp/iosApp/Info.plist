@@ -11,17 +11,6 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
-	<key>CFBundleLocalizations</key>
-	<array>
-		<string>en</string>
-		<string>de</string>
-		<string>es</string>
-		<string>fr</string>
-		<string>it</string>
-		<string>ja</string>
-		<string>pt</string>
-		<string>zh-Hans</string>
-	</array>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -73,6 +62,17 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>ja</string>
+		<string>pt</string>
+		<string>zh-Hans</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
@@ -111,6 +111,16 @@
 				<string>app-1-460977838956-ios-bd3ceed67ca87063303149</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>me.niranjanrakesh.jot</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>jot</string>
+			</array>
+		</dict>
 	</array>
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<false/>
@@ -136,23 +146,23 @@
 		<string>607B5C9B-3700-4E94-F44A-2DF900BCB0C3</string>
 		<string>0000FCC9-0000-1000-8000-00805F9B34FB</string>
 	</array>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>$(PRODUCT_NAME) schedules the timers and alarms you ask your Index to set.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
-	<key>NSHealthShareUsageDescription</key>
-	<string>$(PRODUCT_NAME) writes health data recorded by your Pebble watch, such as steps and sleep.</string>
-	<key>NSHealthUpdateUsageDescription</key>
-	<string>$(PRODUCT_NAME) writes health data recorded by your Pebble watch, such as steps and sleep.</string>
-	<key>NSAlarmKitUsageDescription</key>
-	<string>$(PRODUCT_NAME) schedules the timers and alarms you ask your Index to set.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>This app needs bluetooth access to connect to your Pebble Watch.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>$(PRODUCT_NAME) needs access to your calendar to display events on the timeline on your Pebble watch, and respond to invites from your watch.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>$(PRODUCT_NAME) needs access to your calendar to display events on the timeline on your Pebble watch.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>$(PRODUCT_NAME) writes health data recorded by your Pebble watch, such as steps and sleep.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>$(PRODUCT_NAME) writes health data recorded by your Pebble watch, such as steps and sleep.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>This app uses your location to facilitate weather and other location-based services on your companion device.</string>
 	<key>NSLocationUsageDescription</key>

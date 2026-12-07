@@ -166,7 +166,7 @@ internal fun IndexHeader(
         }
     }
     Row(
-        modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 14.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(60.dp).padding(start = 16.dp, end = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (searching) {
@@ -227,16 +227,17 @@ internal fun IndexHeader(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Index",
+                    "Jot",
                     color = colors.onSurface,
-                    fontSize = 28.sp,
+                    fontSize = 30.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.8).sp,
                     maxLines = 1,
                     softWrap = false,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
-                PulsingSyncHint(modifier = Modifier.weight(1f))
+                // Jot: no ring, so no "click ring to sync" hint.
+                Spacer(Modifier.weight(1f))
             }
             IconButton(onClick = onStartSearch) {
                 Icon(Icons.Default.Search, stringResource(Res.string.search), tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))

@@ -29,6 +29,7 @@ import coredevices.ring.ui.viewmodel.ListenDialogViewModel
 import coredevices.ring.ui.viewmodel.ListenDialogViewModel.ManualTranscriptionState
 import coredevices.util.Platform
 import coredevices.util.isIOS
+import coredevices.util.rememberUiContext
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
@@ -39,8 +40,9 @@ fun ListenDialog(onDismissRequest: () -> Unit) {
     val state by listenDialogViewModel.manualTranscriptionState.collectAsState()
     val platform = koinInject<Platform>()
     val isIOS = remember { platform.isIOS }
+    val uiContext = rememberUiContext()
     LaunchedEffect(Unit) {
-        listenDialogViewModel.beginManualRecording()
+        listenDialogViewModel.beginManualRecording(uiContext)
     }
     Dialog(onDismissRequest = {
         listenDialogViewModel.cancelManualRecording()
