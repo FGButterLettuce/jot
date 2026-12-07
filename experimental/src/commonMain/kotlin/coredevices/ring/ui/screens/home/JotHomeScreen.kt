@@ -1,6 +1,12 @@
 package coredevices.ring.ui.screens.home
 
 import CoreNav
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,6 +48,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,6 +63,9 @@ import coreapp.ring.generated.resources.jot_home_recent
 import coreapp.ring.generated.resources.jot_home_see_all
 import coreapp.ring.generated.resources.jot_home_settings
 import coreapp.ring.generated.resources.jot_home_up_next
+import coreapp.ring.generated.resources.jot_ring_syncing_hint
+import coreapp.ring.generated.resources.jot_ring_syncing_memo
+import coreapp.ring.generated.resources.jot_ring_syncing_title
 import coredevices.ring.data.entity.room.indexfeed.CachedItem
 import coredevices.ring.service.indexfeed.DefaultListsBootstrap.Companion.LIST_TODOS_ID
 import coredevices.ring.sr116.Sr116RingService
@@ -114,11 +124,16 @@ fun JotHomeScreen(
                 )
             }
             item("ring") {
-                RingPill(
-                    text = sr116StatusText(ringStatus, savedRing?.name),
-                    status = ringStatus,
-                    onClick = { coreNav.navigateTo(RingRoutes.Settings) },
-                )
+                val status = ringStatus
+                if (status is Sr116Status.Downloading) {
+                    SyncCard(status)
+                } else {
+                    RingPill(
+                        text = sr116StatusText(status, savedRing?.name),
+                        status = status,
+                        onClick = { coreNav.navigateTo(RingRoutes.Settings) },
+                    )
+                }
             }
             if (empty) {
                 item("welcome") { JotWelcome(coreNav) }
@@ -188,6 +203,78 @@ private fun RingPill(text: String, status: Sr116Status, onClick: () -> Unit) {
     ) {
         Sr116StatusDot(status)
         Text(text, color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun SyncCard(status: Sr116Status.Downloading) {
+    val colors = IndexTheme.colors
+    val progress by animateFloatAsState(status.fraction, animationSpec = tween(400))
+    val pulse by rememberInfiniteTransition().animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
+    )
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(colors.surfaceContainer)
+            .padding(18.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(10.dp).alpha(pulse).clip(CircleShape).background(colors.primary),
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                stringResource(Res.string.jot_ring_syncing_title),
+                color = colors.onSurface,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                "${(status.fraction * 100).toInt()}%",
+                color = colors.primary,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Black,
+            )
+        }
+        Spacer(Modifier.height(14.dp))
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(10.dp)
+                .clip(RoundedCornerShape(50))
+                .background(colors.surfaceContainerHigh),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(progress)
+                    .height(10.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(colors.primary),
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        Row {
+            Text(
+                stringResource(Res.string.jot_ring_syncing_memo, status.memo, status.memos),
+                color = colors.onSurface,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(Res.string.jot_ring_syncing_hint),
+                color = colors.onSurfaceVariant,
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

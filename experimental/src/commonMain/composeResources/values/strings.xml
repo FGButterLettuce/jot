@@ -889,7 +889,10 @@
     <string name="jot_ring_connected">Connected</string>
     <string name="jot_ring_connected_battery">Connected · %1$s battery</string>
     <string name="jot_ring_recording">Recording on the ring…</string>
-    <string name="jot_ring_downloading">Getting your memo… %1$d of %2$d</string>
+    <string name="jot_ring_downloading">Syncing memo %1$d of %2$d · %3$s</string>
+    <string name="jot_ring_syncing_title">Syncing from your ring</string>
+    <string name="jot_ring_syncing_memo">Memo %1$d of %2$d</string>
+    <string name="jot_ring_syncing_hint">Keep Jot nearby. Long memos take a minute.</string>
     <string name="jot_ring_forget">Forget ring</string>
     <string name="jot_ring_how">Tap 4 times to record, then tap once to finish.</string>
     <string name="jot_home_up_next">Up next</string>

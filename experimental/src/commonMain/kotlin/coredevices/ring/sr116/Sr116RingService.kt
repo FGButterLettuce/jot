@@ -43,7 +43,9 @@ sealed interface Sr116Status {
     data object NotSetUp : Sr116Status
     data object Searching : Sr116Status
     data class Connected(val battery: Int?, val recording: Boolean) : Sr116Status
-    data class Downloading(val received: Int, val total: Int) : Sr116Status
+    data class Downloading(val memo: Int, val memos: Int, val received: Int, val total: Int) : Sr116Status {
+        val fraction: Float get() = if (total == 0) 0f else received.toFloat() / total
+    }
 }
 
 /**
@@ -187,6 +189,7 @@ class Sr116RingService(
     }
 
     private suspend fun pullAll(link: Sr116Link) {
+        var pulled = 0
         while (true) {
             val state = link.request(Cmd.AUDIO_STATE, Sr116Protocol.QUERY)?.firstOrNull()?.toInt()?.and(0xFF)
             if (state == AudioState.RECORDING) return
@@ -194,28 +197,34 @@ class Sr116RingService(
             if (count == 0) return
             logger.i { "$count memo(s) waiting on the ring" }
             val memo = try {
-                download(link)
+                download(link, memo = pulled + 1, memos = pulled + count)
             } finally {
                 _status.value = connected
             }
             if (memo == null) {
-                logger.w { "Memo download incomplete; leaving it on the ring" }
+                logger.w { "Ring didn't finish sending the memo; it can only be deleted after a finished send" }
                 return
             }
-            val fileId = "ring_memo-${Uuid.random()}"
-            val pcm = decodeSr116Opus(memo.frames)
-            recordingStorage.openRecordingSink(fileId, Sr116Protocol.SAMPLE_RATE, "audio/raw").use { it.write(pcm) }
+            val fileId = memo.frames.takeIf { it.isNotEmpty() }?.let { frames ->
+                val id = "ring_memo-${Uuid.random()}"
+                val pcm = decodeSr116Opus(frames)
+                recordingStorage.openRecordingSink(id, Sr116Protocol.SAMPLE_RATE, "audio/raw").use { it.write(pcm) }
+                id
+            }
             link.send(Cmd.MEMO_DELETE, Sr116Protocol.memoDeletePayload(memo.remaining))
             logger.i { "Memo saved as $fileId (${memo.frames.size * 20} ms), ${memo.remaining} left" }
-            recordingQueue.queueLocalAudioProcessing(fileId)
-            link.send(Cmd.LIGHT, byteArrayOf(1))
+            if (fileId != null) {
+                recordingQueue.queueLocalAudioProcessing(fileId)
+                link.send(Cmd.LIGHT, byteArrayOf(1))
+            }
+            pulled++
             if (memo.remaining == 0) return
         }
     }
 
     private class Memo(val frames: List<ByteArray>, val remaining: Int)
 
-    private suspend fun download(link: Sr116Link): Memo? = coroutineScope {
+    private suspend fun download(link: Sr116Link, memo: Int, memos: Int): Memo? = coroutineScope {
         val packets = HashMap<Int, ByteArray>()
         var total = 0
         var remaining: Int? = null
@@ -228,12 +237,13 @@ class Sr116RingService(
                         packets[frame.index] = frame.payload
                         total = frame.total
                         lastPacket = TimeSource.Monotonic.markNow()
-                        _status.value = Sr116Status.Downloading(packets.size, total)
+                        _status.value = Sr116Status.Downloading(memo, memos, packets.size, total)
                     }
                     Cmd.MEMO_DELETE -> if (frame.payload.size >= 2) remaining = frame.payload.u16(0)
                 }
             }
         }
+        _status.value = Sr116Status.Downloading(memo, memos, 0, 0)
         link.send(Cmd.STOP_TRANSFER)
         delay(1.seconds)
         link.writeGap = 150.milliseconds
@@ -249,8 +259,8 @@ class Sr116RingService(
             link.writeGap = 300.milliseconds
             collector.cancel()
         }
-        val left = remaining
-        if (left == null || total == 0 || packets.size < total) return@coroutineScope null
+        val left = remaining ?: return@coroutineScope null
+        if (packets.size < total) logger.w { "Memo arrived with ${total - packets.size} of $total packets missing" }
         Memo(packets.keys.sorted().flatMap { Sr116Protocol.opusFrames(packets.getValue(it)) }, left)
     }
 

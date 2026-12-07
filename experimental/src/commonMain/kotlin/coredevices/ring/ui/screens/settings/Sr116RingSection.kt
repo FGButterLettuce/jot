@@ -64,7 +64,8 @@ internal fun sr116StatusText(status: Sr116Status, ringName: String?): String = w
         status.battery != null -> stringResource(Res.string.jot_ring_connected_battery, "${status.battery}%")
         else -> stringResource(Res.string.jot_ring_connected)
     }
-    is Sr116Status.Downloading -> stringResource(Res.string.jot_ring_downloading, status.received, status.total)
+    is Sr116Status.Downloading ->
+        stringResource(Res.string.jot_ring_downloading, status.memo, status.memos, "${(status.fraction * 100).toInt()}%")
 }
 
 @Composable
