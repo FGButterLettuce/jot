@@ -24,7 +24,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.koin.compose.koinInject
 import theme.CoreAppTheme.Companion.asCoreAppTheme
 
-val coreOrange = Color(0xFFFA4A36)
+val coreOrange = Color(0xFFFF7A59) // Jot: coral accent
 val coreGrey = Color(0xFF333333)
 val coreDarkGrey = Color(0xFF2B2930)
 val coreDarkGreen = Color(0xFF157a30)

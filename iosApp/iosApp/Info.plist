@@ -147,7 +147,7 @@
 		<string>0000FCC9-0000-1000-8000-00805F9B34FB</string>
 	</array>
 	<key>NSAlarmKitUsageDescription</key>
-	<string>$(PRODUCT_NAME) schedules the timers and alarms you ask your Index to set.</string>
+	<string>$(PRODUCT_NAME) schedules the timers and alarms you ask it to set.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -156,29 +156,29 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Jot connects to your ring to pick up the voice memos you record on it.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>$(PRODUCT_NAME) needs access to your calendar to display events on the timeline on your Pebble watch, and respond to invites from your watch.</string>
+	<string>$(PRODUCT_NAME) adds events to your calendar when you ask it to.</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>$(PRODUCT_NAME) needs access to your calendar to display events on the timeline on your Pebble watch.</string>
+	<string>$(PRODUCT_NAME) adds events to your calendar when you ask it to.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>$(PRODUCT_NAME) writes health data recorded by your Pebble watch, such as steps and sleep.</string>
+	<string>$(PRODUCT_NAME) writes health data from a connected wearable, such as steps and sleep.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>$(PRODUCT_NAME) writes health data recorded by your Pebble watch, such as steps and sleep.</string>
+	<string>$(PRODUCT_NAME) writes health data from a connected wearable, such as steps and sleep.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>This app uses your location to facilitate weather and other location-based services on your companion device.</string>
+	<string>$(PRODUCT_NAME) uses your location for reminders tied to a place.</string>
 	<key>NSLocationUsageDescription</key>
-	<string>This app uses your location to facilitate weather and other location-based services on your companion device.</string>
+	<string>$(PRODUCT_NAME) uses your location for reminders tied to a place.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app uses your location to facilitate weather and other location-based services on your companion device.</string>
+	<string>$(PRODUCT_NAME) uses your location for reminders tied to a place.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>This app needs microphone access to create voice notes.</string>
+	<string>$(PRODUCT_NAME) records your voice when you capture a thought.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>$(PRODUCT_NAME) saves a QR code backup of your encryption key to your photos.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>$(PRODUCT_NAME) needs access to your reminders to create reminders from your Index.</string>
+	<string>$(PRODUCT_NAME) adds the reminders you ask for to Apple Reminders.</string>
 	<key>NSRemindersUsageDescription</key>
-	<string>$(PRODUCT_NAME) needs access to your reminders to create reminders from your Index.</string>
+	<string>$(PRODUCT_NAME) adds the reminders you ask for to Apple Reminders.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>This app transcribes your speech to create voice notes and chat with AI.</string>
+	<string>$(PRODUCT_NAME) transcribes what you say so it can file it as a note, reminder or answer.</string>
 	<key>RemindersAppGroup</key>
 	<string>group.$(BUNDLE_ID)$(TEAM_ID)</string>
 	<key>UIApplicationSceneManifest</key>

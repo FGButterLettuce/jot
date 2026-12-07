@@ -76,7 +76,7 @@ enum AlarmKitBridge {
         )
         let attributes = AlarmAttributes<ClockMetadata>(
             presentation: AlarmPresentation(alert: alert),
-            tintColor: Color(red: 0xFA / 255.0, green: 0x4A / 255.0, blue: 0x36 / 255.0)
+            tintColor: Color(red: 0xFF / 255.0, green: 0x7A / 255.0, blue: 0x59 / 255.0)
         )
         let configuration = AlarmManager.AlarmConfiguration<ClockMetadata>.alarm(
             schedule: .fixed(fireAt),
